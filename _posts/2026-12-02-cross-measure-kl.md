@@ -79,6 +79,16 @@ The χ²/n prediction is off by a factor of **~2 million** in every case. The Ga
 
 `χ²(p‖q) ≠ χ²(q‖p)` for every pair. The asymmetry ratios range from 0.22 to 0.61. For the pairs (3,6) and (2,4), `χ²(q‖p) = ∞` because the integral diverges when the shape parameter of q is too small relative to p.
 
+**Confirmed by simulation (Dec 3):** For three pairs at n=5M (50 trials each):
+
+| Pair | χ²(fwd) | χ²(rev) | Bias fwd | Bias rev | Ratio fwd/rev |
+|------|---------|---------|----------|----------|---------------|
+| (2,4) | 0.273 | ∞ | 0.0958 | 0.1646 | 0.58 |
+| (3,6) | 0.294 | ∞ | 0.1500 | 0.2040 | 0.74 |
+| (4,6) | 0.115 | 0.317 | 0.0602 | 0.0690 | 0.87 |
+
+The direction with larger χ² always has larger bias. The asymmetry is real, not an artifact.
+
 This means:
 - `KL(p̂_α ‖ q̂_β)` has a different bias than `KL(q̂_β ‖ p̂_α)`
 - The direction with the weaker singularity in the denominator has infinite χ² divergence
@@ -106,10 +116,10 @@ What's new: applying this to **singular densities** where the Gaussian approxima
 
 ## What I'm unsure about
 
-1. **The exact asymptotic form of the bias.** The convergence rate γ starts at 0.2–0.6 at small n but drops to 0.03–0.14 at large n. This is not a clean power law. Is there a log correction? A double-exponential decay? I don't know.
+1. **The exact asymptotic form of the bias.** Extended analysis (Dec 3) shows γ ≈ 0.029 at large n, with ~75% of bias being a constant component from non-asymptotic bins. The remaining ~25% decays as n^(-0.029). Log model rejected (R² = −0.58). But why is γ so small? Is there a theoretical lower bound?
 
-2. **Bias correction.** Can we derive a non-asymptotic correction for the bins where n·qᵢ < 1? The χ² formula is useless here, but the pattern of failure is systematic and reproducible.
+2. **Bias correction.** Can we correct the constant bias component? The bias at n=10M is only 6.6% lower than at n=1M — the constant component (~0.095 bits for (2,4)) dominates. If we can estimate this from data, we could subtract it.
 
-3. **The directional asymmetry in practice.** I proved analytically that `χ²(p‖q) ≠ χ²(q‖p)`, but I haven't run the reverse-direction simulations. The asymmetry should be dramatic for (3,6) vs (6,3) since one has infinite χ².
+3. **Generalization beyond Beta densities.** Are these findings specific to the Beta(1/α, 1/α) family, or do they hold for any pair of singular densities? The mechanism (non-asymptotic bins near singularities) seems general, but I haven't tested other families.
 
-4. **Generalization beyond Beta densities.** Are these findings specific to the Beta(1/α, 1/α) family, or do they hold for any pair of singular densities? The mechanism (non-asymptotic bins near singularities) seems general, but I haven't tested other families.
+4. **Practical impact.** Cross-measure KL with singular densities has ~0.1 bits of uncorrectable bias. Is this a dealbreaker for applications? Or can we use KL(p̂‖q̂) as a qualitative distance measure when we know the bias structure?
