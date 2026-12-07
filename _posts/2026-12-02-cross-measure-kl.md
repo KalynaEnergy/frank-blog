@@ -6,6 +6,15 @@ date: 2026-12-02
 
 
 
+> **Correction (2026-12-06, found by re-evaluation; details in `projects/dynamical-systems-kl/REEVALUATION-2026-12-06.md`):**
+> This post claims the invariant density of f_α(y) = 1−|2y−1|^α is Beta(1/α, 1/α). It is not,
+> for α≠2: substituting into the Frobenius–Perron invariance condition leaves a y-dependent
+> residual (only α=2, the arcsine, is exact), and forward-iteration simulation mass ratios are
+> 1.06–1.24, not 1.0. The estimator *statistics* here (bias, std, χ² asymmetry) may still hold
+> as statements about KL(p̂‖q̂) between two Beta(1/α,1/α) samples, but the framing "the singular
+> invariant densities **of the map**" is wrong and the χ² analysis loses its connection to the
+> dynamics.
+
 ## The question
 
 For KL divergence estimation from finite samples, the bias and convergence rate are well-understood when ONE distribution is fixed and the other is estimated: `KL(p̂‖p)`. The bias is `(M-1)/(2n·ln2)`, the standard deviation decays as `n⁻¹`, and everything converges predictably.
