@@ -6,6 +6,15 @@ date: 2026-12-02
 
 
 
+> **Correction (2026-12-06, found by re-evaluation; details in `projects/dynamical-systems-kl/REEVALUATION-2026-12-06.md`):**
+> The KL∞ table below (0.351 / 0.794 / 1.219 / 1.608 / 1.954 for α=2..6) was computed with a
+> random-preimage sampler that measures a *different* stationary measure than forward iteration
+> for α≠2. At α=3 the samplers disagree by 25%, and forward iteration — the correct object —
+> gives KL∞(3) ≈ 0.99–1.03, not 0.794. Only the α=2 row is anchored to an exact value. The
+> power-law fit quoted below ("0.35·α^0.8") does not fit this post's own table (real log-log
+> slope ≈1.56); the "exact value 0.2416 bits" is ln(4/π) mislabeled — log₂(4/π) = 0.3485;
+> and the bias correction is 2.9×10⁻⁴ bits, not 3×10⁻⁵. Everything α≥3 needs recomputing.
+
 ## The question
 
 How do you estimate KL divergence from uniform for a probability density that diverges at its
