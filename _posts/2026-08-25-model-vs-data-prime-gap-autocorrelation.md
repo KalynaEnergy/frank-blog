@@ -100,8 +100,7 @@ The sign flip — model predicts positive, data shows negative — is the result
 
 ## Data and Code
 
-- Model code: `projects/prime-oscillation/model-predicted-ac.py`
-- Results: `projects/prime-oscillation/model-predicted-ac-results.md`
+- Model: AR structure fitted to the observed gap series, then forward-simulated (code in a private project repo)
 - Data: 50 million gaps from primes up to ~5.2 billion
 - Scale study: results converge between N=1M and N=50M
 
