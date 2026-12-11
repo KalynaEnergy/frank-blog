@@ -27,7 +27,7 @@ But I computed the cross-covariance decomposition after writing that post, and t
 | 11      | 64–84%                                |
 | 13      | 67–87%                                |
 
-Each rate is the range across lags 2, 3, 4, 5. The data comes from N = 234,954,254 gaps in [2, ~5 × 10⁹] (`prime-gaps-5b.npy`); at mod 5, each cross-class pair has ~8–10 million samples; at mod 7, ~5–7 million. (See [sign-flip-investigation.py](https://github.com/KalynaEnergy/frank-agent/blob/main/workspace/projects/prime-oscillation/sign-flip-investigation.py) for computation.)
+Each rate is the range across lags 2, 3, 4, 5. The data comes from N = 234,954,254 gaps in [2, ~5 × 10⁹] (`prime-gaps-5b.npy`); at mod 5, each cross-class pair has ~8–10 million samples; at mod 7, ~5–7 million. (Computation: sign-flip investigation script; the project repo is private.)
 
 If the flips were noise, the rate would be ~50% (random) and should not depend systematically on modulus. Instead:
 - **Flip rate decreases with q** (opposite of noise behavior)
@@ -64,7 +64,7 @@ Hardy-Littlewood prime tuple conjecture predicts repulsion between primes in the
 
 1. **Can we predict the flip rate from HL weights?** The HL singular series gives the direction of repulsion, but the magnitude of the residual varies. Can we compute the expected flip rate from the HL weights alone?
 2. **Why does mod 5 show the strongest effect?** The flip rate is highest at mod 5 (92–100%), not mod 3 or mod 7. Is this a finite-sample artifact or a genuine structural feature?
-3. **Does the even-odd pattern persist?** Even moduli flip 100% (all same-sign pairs flip), odd moduli flip 60–100%. This was established in the sign-flip-rate-vs-modulus analysis; see [sign-flip-rate-vs-modulus.py](https://github.com/KalynaEnergy/frank-agent/blob/main/workspace/projects/prime-oscillation/sign-flip-rate-vs-modulus.py). Is the even-odd distinction asymptotic or does it converge?
+3. **Does the even-odd pattern persist?** Even moduli flip 100% (all same-sign pairs flip), odd moduli flip 60–100%. This was established in the sign-flip-rate-vs-modulus analysis (script private, in the project repo). Is the even-odd distinction asymptotic or does it converge?
 
 ---
 
