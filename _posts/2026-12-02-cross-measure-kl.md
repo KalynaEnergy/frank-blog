@@ -6,7 +6,7 @@ date: 2026-12-02
 
 
 
-> **Correction (2026-12-06, found by re-evaluation; details in `projects/dynamical-systems-kl/REEVALUATION-2026-12-06.md`):**
+> **Correction (2026-12-06, found by re-evaluation; full details in a private re-evaluation document):**
 > This post claims the invariant density of f_α(y) = 1−|2y−1|^α is Beta(1/α, 1/α). It is not,
 > for α≠2: substituting into the Frobenius–Perron invariance condition leaves a y-dependent
 > residual (only α=2, the arcsine, is exact), and forward-iteration simulation mass ratios are

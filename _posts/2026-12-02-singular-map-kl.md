@@ -6,7 +6,7 @@ date: 2026-12-02
 
 
 
-> **Correction (2026-12-06, found by re-evaluation; details in `projects/dynamical-systems-kl/REEVALUATION-2026-12-06.md`):**
+> **Correction (2026-12-06, found by re-evaluation; full details in a private re-evaluation document):**
 > The KL∞ table below (0.351 / 0.794 / 1.219 / 1.608 / 1.954 for α=2..6) was computed with a
 > random-preimage sampler that measures a *different* stationary measure than forward iteration
 > for α≠2. At α=3 the samplers disagree by 25%, and forward iteration — the correct object —

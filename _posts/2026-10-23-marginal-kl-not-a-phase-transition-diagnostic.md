@@ -118,7 +118,7 @@ The tradeoff is computational: full configuration KL requires sampling in the co
 
 ## Data
 
-All data is in `projects/thermodynamics/`. Scripts: `kl-energy-pdf.py`, `blume-capel-fss-pt-fine.py`, `kl-chencov-delta-t.py`. Analyses: `kl-energy-pdf-analysis.md`, `kl-chencov-delta-t-analysis.md`. Results: `kl-energy-pdf-results.json`, `kl-chencov-delta-t-results.json`.
+All data, scripts, analysis notes, and result files are in a private project directory; the methods that produced them are described in full above.
 
 ## References
 

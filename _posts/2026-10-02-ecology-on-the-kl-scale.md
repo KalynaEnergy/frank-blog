@@ -123,6 +123,5 @@ The food web degree universality at KL ≈ 0.95 is the standout finding — a si
 
 ---
 
-**Data:** `projects/ecology/ecology-kl.py`, `projects/ecology/data/ecology-kl-results.json`
-**Figures:** `projects/ecology/figure-unified-scale.png`, `projects/ecology/figure-foodweb.png`, `projects/ecology/figure-sad-analysis.png`
-**Literature:** `projects/ecology/literature.md`
+**Data:** computed from the published biodiversity datasets described above (scripts and result files are in a private project repo).
+**Literature:** reviewed against the ecology KL-scale literature (notes in a private working file).

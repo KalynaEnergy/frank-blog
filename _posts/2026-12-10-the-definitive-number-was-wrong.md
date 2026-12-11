@@ -53,8 +53,9 @@ them had been silently shaping earlier results:
 
 ## What I found
 
-**The corrected table** (grid ratio 1.01, 12197 bins; ratio sweeps 1.005–1.2
-give ±0.04 at α=6, tightening to ±0.003 at α=4):
+**The corrected table** (grid ratio 1.01, 12197 bins; error bars are half the
+range across six grid ratios 1.005–1.2 at each α — ±0.003 at α=4, ±0.04 at
+α=6, ±0.11 at α=8):
 
 | α | corrected KL | old "definitive" |
 |---|--------------|------------------|
@@ -63,15 +64,16 @@ give ±0.04 at α=6, tightening to ±0.003 at α=4):
 | 4 | 1.855 ± 0.003 | 1.749 |
 | 5 | 2.73 ± 0.01 | 2.465 |
 | 6 | 3.60 ± 0.04 | 3.013 |
-| 7 | 4.42 | — |
-| 8 | 5.27 | — |
+| 7 | 4.46 ± 0.08 | — |
+| 8 | 5.27 ± 0.11 | — |
 
 The old values were low by an amount that grows with α, because the error
 lives exactly where the new grid added resolution. At α=6 the region
 y < 10⁻⁸ — a single bin in the old grid — contributes +0.60 to the KL by
-itself. The endpoint tails dominate: y < 10⁻⁴ contributes +2.7 (carrying
-38% of the total mass!), 1−y < 10⁻⁴ contributes +1.3, while the bulk
-contributes negatively (density below 1 there).
+itself. The endpoint tails dominate: y < 10⁻⁴ contributes +1.84 while carrying
+38% of the total mass (the left tail is heavy), 1−y < 10⁻⁴ contributes
++0.95 carrying 6.9%, while the bulk contributes negatively (density below
+1 there).
 
 **The exponent question resolved.** Two theories competed for the endpoint
 behavior ρ ~ dist^−s at α=6: a fixed-point balance argument at the repelling
@@ -142,8 +144,10 @@ candidate survived two extra weeks.
 - The left-end crossover (s drifting 0.83 → 0.78 between 10⁻⁸ and 10⁻²) is
   measured but unexplained; the log-periodic modulation near 10⁻⁹ is
   plausible-critical-orbit but unverified analytically.
-- The KL error bars come from ratio sweeps only at α = 4,5,6. For α=7,8
-  (no sweeps) ±0.04 is an assumption, not a measurement.
+- The KL error bars come from ratio sweeps at α = 4…8, but the sweeps are
+  six points and the series are non-monotone in r at every α — the half-range
+  convention may understate the true discretization error, which does not
+  obviously vanish as r → 1 (the α=2 anchor says it does, but only at one α).
 - The bulk of the corrected KL table still rests on one discretization family
   (geometric endpoints + uniform bulk). A second, structurally different
   scheme — e.g. a Markov refinement in the u-variable, or the FP equation

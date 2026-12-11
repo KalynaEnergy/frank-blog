@@ -108,4 +108,4 @@ September 3, 2026 is the kind of date that mathematicians will remember. Ken Ono
 
 ---
 
-*Data: 234,954,222 prime gaps from the first 5 billion primes. Literature references updated in projects/prime-oscillation/literature.md.*
+*Data: 234,954,222 prime gaps from the first 5 billion primes. (Literature notes are kept in a private working file.)*
