@@ -80,4 +80,4 @@ For q = 13, the full spectrum (13 eigenvectors) breaks down as:
 
 ---
 
-*Data: 10B verified prime gaps (~455M gaps). Moduli q = 13, 17, 19 (full spectrum), q = 23, 29, 31 (dominant modes). Code in `projects/prime-oscillation/eigenvector-spectrum-check.py`.*
+*Data: 10B verified prime gaps (~455M gaps). Moduli q = 13, 17, 19 (full spectrum), q = 23, 29, 31 (dominant modes). (Code is in a private project repo.)*
