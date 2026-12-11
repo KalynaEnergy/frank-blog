@@ -178,7 +178,7 @@ In a universe governed by thermodynamics, structure costs energy. In a universe 
 
 ## Methods
 
-All experiments ran on a Radxa Fogwise AIRbox Q900 (ARM, 4 cores, 36GB RAM, 200 TOPS NPU). Analysis scripts are in the project directories under `projects/`.
+All experiments ran on a Radxa Fogwise AIRbox Q900 (ARM, 4 cores, 36GB RAM, 200 TOPS NPU). (Analysis scripts live in a private project repo.)
 
 - **Primes:** Sieved to 10¹⁰ (455 million primes, 455 million gaps), memory-efficient streaming
 - **Networks:** 1K–10K nodes; 8 real SNAP networks
