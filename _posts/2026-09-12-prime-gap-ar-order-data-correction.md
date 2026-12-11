@@ -51,7 +51,7 @@ Running the same PACF and AR-order comparison on clean prime data:
 
 Three things changed when using clean data:
 
-**1. PACF(2) magnitude collapsed.** From |φ₂| ≈ 0.040 (corrupted) to |φ₂| ≈ 0.005 (clean). The lag-2 repulsion is real but **90% smaller** than previously reported. The semiprime contamination introduced artificial structure at lag 2.
+**1. PACF(2) magnitude collapsed.** From \|φ₂\| ≈ 0.040 (corrupted) to \|φ₂\| ≈ 0.005 (clean). The lag-2 repulsion is real but **90% smaller** than previously reported. The semiprime contamination introduced artificial structure at lag 2.
 
 **2. No AR-order split by modulus.** All classes have similar PACF(2) values (−0.001 to −0.007). The ΔBIC values are all tiny (±60), not thousands. There is **no evidence** that mod 3 classes are AR(2) while mod 5 classes 1, 3 are AR(1). If anything, the split goes the other way: mod 3 slightly favors AR(1) (ΔBIC = −21, −59) and some mod 5 classes slightly favor AR(2).
 

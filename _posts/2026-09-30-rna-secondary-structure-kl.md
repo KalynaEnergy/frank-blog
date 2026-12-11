@@ -39,7 +39,7 @@ The synthetic models:
 | RNA_homopolymer | Run-length model | Alternating A₍₃₀₎/C₍₃₀₎/G₍₃₀₎/T₍₃₀₎ tracts | 4 |
 | RNA_purine_pyrimidine | Binary encoding | R (A,G) vs Y (C,U) | 2 |
 
-KL is computed as D_KL(P_k || Uniform_k) with Laplace smoothing (ε = 10⁻¹²).
+KL is computed as D_KL(P_k \|\| Uniform_k) with Laplace smoothing (ε = 10⁻¹²).
 
 ### Two data sources
 

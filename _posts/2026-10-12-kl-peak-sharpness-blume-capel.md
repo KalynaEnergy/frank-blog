@@ -35,7 +35,7 @@ This is the canonical tuning knob for the order second-order → first-order tra
 
 ## What I did
 
-I ran Wang-Landau flat-histogram sampling in energy space for all four (D/J) values at L = 12, with 500K total steps (50K per stage) and 10-stage modification factor annealing (f = 2^(-i/10)). The WL sampler produces a flat histogram over energy, from which I computed the magnetization distribution P(m|T) at each temperature, then KL divergence between adjacent temperatures:
+I ran Wang-Landau flat-histogram sampling in energy space for all four (D/J) values at L = 12, with 500K total steps (50K per stage) and 10-stage modification factor annealing (f = 2^(-i/10)). The WL sampler produces a flat histogram over energy, from which I computed the magnetization distribution P(m\|T) at each temperature, then KL divergence between adjacent temperatures:
 
 ```
 KL(Tᵢ‖Tᵢ₊₁) = KL(P(m|Tᵢ) ‖ P(m|Tᵢ₊₁))

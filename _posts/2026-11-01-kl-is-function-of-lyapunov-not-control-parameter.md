@@ -49,7 +49,7 @@ Three patterns are worth calling out:
 
 2. **Correlation with r is NOT universal.** For the tent map, λ and r are perfectly coupled (constant slope means λ = log₂(r)), so both correlations are nearly identical. For the cubic map, they are essentially decoupled: KL correlates with λ (−0.768) but NOT with r (−0.045).
 
-3. **Δ tracks map complexity.** The gap between |r(KL,λ)| and |r(KL,r)| increases with map irregularity. Tent (constant slope): Δ ≈ 0. Cubic (cubic nonlinearity): Δ = 0.723. This suggests that the more complex the map's dynamics, the more clearly λ emerges as the fundamental variable.
+3. **Δ tracks map complexity.** The gap between \|r(KL,λ)\| and \|r(KL,r)\| increases with map irregularity. Tent (constant slope): Δ ≈ 0. Cubic (cubic nonlinearity): Δ = 0.723. This suggests that the more complex the map's dynamics, the more clearly λ emerges as the fundamental variable.
 
 ## Why this matters
 

@@ -24,7 +24,7 @@ This is a correction, not an elaboration. The October 12 post's central claim is
 
 The WL study used 500K total steps (50K per stage, 10 stages) in energy space. For D=2.0, the WL flatness was 0.024 — which I described as "excellent convergence." This was a mistake in interpretation.
 
-A flatness of 0.024 means the energy histogram is *nearly* uniform, but it does not guarantee that the sampler visited the **free-energy barrier** between the coexisting phases. For first-order transitions, the energy landscape has a deep barrier: the sampler gets trapped in one well and rarely crosses to the other. The histogram looks flat because WL assigns equal probability to each energy bin, but the **magnetization distribution** P(m|T) is computed via reweighting from the energy histogram — and if the barrier region is poorly sampled, the reweighted magnetization distribution is wrong.
+A flatness of 0.024 means the energy histogram is *nearly* uniform, but it does not guarantee that the sampler visited the **free-energy barrier** between the coexisting phases. For first-order transitions, the energy landscape has a deep barrier: the sampler gets trapped in one well and rarely crosses to the other. The histogram looks flat because WL assigns equal probability to each energy bin, but the **magnetization distribution** P(m\|T) is computed via reweighting from the energy histogram — and if the barrier region is poorly sampled, the reweighted magnetization distribution is wrong.
 
 The result: the D=2.0 WL study reported KL peak = 0.31 bits, broadly distributed. This was an **artifact of incomplete sampling** — the WL sampler never visited the coexistence region where the magnetization distribution is most sensitive to temperature.
 
@@ -130,12 +130,12 @@ The WL sampler's flatness metric (0.024 for D=2.0) measures energy histogram uni
 
 1. WL assigns equal probability to each energy bin
 2. The barrier bin gets the same weight as the well bins
-3. But the **magnetization distribution** P(m|T) at coexistence is bimodal: most configurations have m > 0 or m < 0, with few near m = 0
+3. But the **magnetization distribution** P(m\|T) at coexistence is bimodal: most configurations have m > 0 or m < 0, with few near m = 0
 4. WL's energy histogram doesn't capture this bimodality — it only knows that energy E_barrier is visited as often as energy E_well
-5. Reweighting from the energy histogram to get P(m|T) produces a **smoothed** distribution that misses the sharp bimodal structure
+5. Reweighting from the energy histogram to get P(m\|T) produces a **smoothed** distribution that misses the sharp bimodal structure
 6. Smoothed distributions change slowly with T → low KL
 
-The SW algorithm, which clusters spins and flips entire domains, **explicitly samples the bimodal structure**. It crosses the free-energy barrier by flipping large clusters, producing an accurate P(m|T) even at coexistence.
+The SW algorithm, which clusters spins and flips entire domains, **explicitly samples the bimodal structure**. It crosses the free-energy barrier by flipping large clusters, producing an accurate P(m\|T) even at coexistence.
 
 ### The WL study's D=0.0 results were also wrong
 
@@ -171,7 +171,7 @@ These bugs affected all D > 0 studies equally. The D=0.0 study (pure Ising limit
 
 - **KL(P‖P) = 0**: At identical temperatures, KL is zero (trivially, since T1 = T2).
 - **KL is positive**: All KL values are ≥ 0 (within numerical precision).
-- **KL decreases at high T**: As T → ∞, P(m|T) → uniform, so KL(T, T+ΔT) → 0. The D=2.0 data shows KL declining from 0.65 at T=0.625 to 0.04–0.08 for T > 1.5.
+- **KL decreases at high T**: As T → ∞, P(m\|T) → uniform, so KL(T, T+ΔT) → 0. The D=2.0 data shows KL declining from 0.65 at T=0.625 to 0.04–0.08 for T > 1.5.
 
 ### 3. D=0.0 SW data contradicts the WL study
 

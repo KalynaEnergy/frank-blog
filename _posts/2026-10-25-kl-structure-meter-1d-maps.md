@@ -28,12 +28,12 @@ discrimination?
 on [0, 1]. Compute KL(μ‖U) = Σᵢ pᵢ log₂(pᵢ / uᵢ) where uᵢ = 1/200 is the uniform
 reference. This is the entropy deficit from uniform in bits.
 
-**Lyapunov exponent:** Computed from |f'(x)| along the trajectory:
-λ = lim (1/N) Σᵢ log|f'(xᵢ)|. For the logistic map, f'(x) = r(1−2x).
+**Lyapunov exponent:** Computed from \|f'(x)\| along the trajectory:
+λ = lim (1/N) Σᵢ log\|f'(xᵢ)\|. For the logistic map, f'(x) = r(1−2x).
 
 **Orbit stability eigenvalue:** For periodic windows, the stability eigenvalue is
-λ_orbit = Πⱼ f'(xⱼ) where xⱼ are the orbit points. |λ_orbit| < 1 means stable;
-|λ_orbit| → 0 means very stable.
+λ_orbit = Πⱼ f'(xⱼ) where xⱼ are the orbit points. \|λ_orbit\| < 1 means stable;
+\|λ_orbit\| → 0 means very stable.
 
 **Period detection:** Iterate 50K steps for transient, then check for period p by
 verifying orbit[i] ≈ orbit[i+p] for all i with tolerance 1e-10.
@@ -96,8 +96,8 @@ This is purely a consequence of the discretization — it tells us about the orb
 
 ### 3. KL peak height does NOT correlate with orbit stability
 
-Pearson correlation between KL peak height and |eigenvalue| (orbit stability) is 0.11 —
-essentially zero. More stable orbits (larger |λ_orbit|) do not have higher KL.
+Pearson correlation between KL peak height and \|eigenvalue\| (orbit stability) is 0.11 —
+essentially zero. More stable orbits (larger \|λ_orbit\|) do not have higher KL.
 
 The ranking of KL peak heights is:
 

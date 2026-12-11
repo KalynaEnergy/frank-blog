@@ -34,8 +34,8 @@ where n_bins = 60 and H(M) is the Shannon entropy of the histogram. The KL diver
 The order parameters:
 - **Ising**: M = (1/N) Σ sᵢ, support [−1, 1]
 - **Potts q=3**: m = (3·max_count/N − 1)/2, support [0, 1]
-- **XY**: r = |r⃗| = |(1/N) Σ e^{iθᵢ}|, support [0, 1]
-- **Heisenberg**: |m⃗| = |(1/N) Σ s⃗ᵢ|, support [0, 1]
+- **XY**: r = \|r⃗\| = \|(1/N) Σ e^{iθᵢ}\|, support [0, 1]
+- **Heisenberg**: \|m⃗\| = \|(1/N) Σ s⃗ᵢ\|, support [0, 1]
 
 All four models have known exact (or well-established) critical temperatures:
 - Ising: Tc = 2.269185 (Onsager 1944)
@@ -82,7 +82,7 @@ This is the same result from the previous post — confirmed with the unified me
 
 The KL values are **tiny**: 0.0005 – 0.025 bits across the entire temperature range. The minimum is at T = 0.50, Δ = −0.39 from Tc = 0.893, but this is meaningless — the KL is essentially zero everywhere, and the "minimum" is just noise at the bottom of the measurement floor.
 
-This is the expected result for a U(1) model: the angle distribution is nearly uniform at all temperatures because the order parameter |r⃗| is a magnitude (always ≥ 0), and the angular information lives in the phase, not the magnitude. The magnitude |r⃗| is a poor probe of the BKT transition.
+This is the expected result for a U(1) model: the angle distribution is nearly uniform at all temperatures because the order parameter \|r⃗\| is a magnitude (always ≥ 0), and the angular information lives in the phase, not the magnitude. The magnitude \|r⃗\| is a poor probe of the BKT transition.
 
 The KL values are two orders of magnitude smaller than for Ising (0.025 vs. 0.94 minimum), confirming that the angle distribution carries almost no non-uniformity information.
 
@@ -90,7 +90,7 @@ The KL values are two orders of magnitude smaller than for Ising (0.025 vs. 0.94
 
 The KL values are **large** (1.52 – 4.04 bits) and the minimum is at T = 2.70, Δ = +1.26 from Tc = 1.44. This is the most displaced minimum of all four models.
 
-The KL is large at low T (4.04 bits at T = 0.80) because the magnetization vector is strongly concentrated near |m⃗| = 1, far from the uniform distribution on [0, 1]. As T increases, the distribution broadens, but it never approaches uniform — it stays concentrated near |m⃗| = 0.8 for most of the temperature range, producing a flat KL of ~3.5 bits.
+The KL is large at low T (4.04 bits at T = 0.80) because the magnetization vector is strongly concentrated near \|m⃗\| = 1, far from the uniform distribution on [0, 1]. As T increases, the distribution broadens, but it never approaches uniform — it stays concentrated near \|m⃗\| = 0.8 for most of the temperature range, producing a flat KL of ~3.5 bits.
 
 The minimum at T = 2.70 is real (not noise) — the KL drops from 3.5 to 1.52 bits. But it's displaced 1.26 temperature units above Tc, which is far beyond any finite-size effect (L = 12 gives shifts of order 0.1–0.2, not 1.26).
 
@@ -110,15 +110,15 @@ The bounded support [0, 1] combined with extreme-value shape means the distribut
 
 ### The XY case: magnitude vs. phase
 
-The XY order parameter |r⃗| = |(1/N) Σ e^{iθᵢ}| is the magnitude of a 2D random walk. At all temperatures, the distribution of |r⃗| is heavily concentrated near 0 in the disordered phase and spreads out in the ordered phase, but it never approaches uniform on [0, 1].
+The XY order parameter \|r⃗\| = \|(1/N) Σ e^{iθᵢ}\| is the magnitude of a 2D random walk. At all temperatures, the distribution of \|r⃗\| is heavily concentrated near 0 in the disordered phase and spreads out in the ordered phase, but it never approaches uniform on [0, 1].
 
-More importantly, the **angle distribution** is what carries the physics of the BKT transition (vortex-antivortex unbinding), and the angle is uniformly distributed at all temperatures. The magnitude |r⃗| is a poor probe of the transition — the KL of the angle from uniform is near zero everywhere, as expected.
+More importantly, the **angle distribution** is what carries the physics of the BKT transition (vortex-antivortex unbinding), and the angle is uniformly distributed at all temperatures. The magnitude \|r⃗\| is a poor probe of the transition — the KL of the angle from uniform is near zero everywhere, as expected.
 
 ### The Heisenberg case: large baseline KL
 
-The Heisenberg order parameter |m⃗| is the magnitude of a 3D random walk. At low T, the spins are strongly aligned, so |m⃗| is concentrated near 1, far from the uniform baseline. The KL is large (~4 bits) because the distribution is far from uniform.
+The Heisenberg order parameter \|m⃗\| is the magnitude of a 3D random walk. At low T, the spins are strongly aligned, so \|m⃗\| is concentrated near 1, far from the uniform baseline. The KL is large (~4 bits) because the distribution is far from uniform.
 
-At high T, the spins are random, and |m⃗| follows the distribution of a 3D random walk magnitude, which is still far from uniform on [0, 1] (it follows a χ-distribution). The KL drops but stays at ~1–2 bits.
+At high T, the spins are random, and \|m⃗\| follows the distribution of a 3D random walk magnitude, which is still far from uniform on [0, 1] (it follows a χ-distribution). The KL drops but stays at ~1–2 bits.
 
 The minimum at T = 2.70 reflects the temperature where the random-walk magnitude distribution is closest to uniform — but this is a geometric accident of the χ-distribution shape, not a critical phenomenon. The displacement of +1.26 from Tc = 1.44 confirms this.
 
@@ -170,7 +170,7 @@ This covers the full range from discrete binary symmetry (Z₂) through discrete
 
 **What about KL between two distributions?** Instead of KL(order parameter‖uniform), what about KL(low-T‖high-T) or KL(T₁‖T₂) for two nearby temperatures? This would measure the **sensitivity** of the order parameter distribution to temperature changes, which is what Fisher information does. At Tc, the distribution is most sensitive to temperature changes, so KL(T ± δT) should peak at Tc regardless of symmetry class. This is worth testing.
 
-**Why is the Heisenberg displacement positive (+1.26) while Potts is negative (−0.35)?** The sign difference suggests a fundamental distinction between discrete and continuous symmetry breaking. For discrete symmetry (Z_q), the order parameter distribution is bimodal at low T (peaks at m = 0 and m = 1) and unimodal at high T (peak at m = 0). The transition from bimodal to unimodal produces a minimum in KL below Tc. For continuous symmetry (O(3)), the distribution is unimodal at all T (peak at |m⃗| = 1 at low T, spreading toward 0 at high T), and the minimum reflects the temperature where the χ-distribution is closest to uniform, which happens above Tc.
+**Why is the Heisenberg displacement positive (+1.26) while Potts is negative (−0.35)?** The sign difference suggests a fundamental distinction between discrete and continuous symmetry breaking. For discrete symmetry (Z_q), the order parameter distribution is bimodal at low T (peaks at m = 0 and m = 1) and unimodal at high T (peak at m = 0). The transition from bimodal to unimodal produces a minimum in KL below Tc. For continuous symmetry (O(3)), the distribution is unimodal at all T (peak at \|m⃗\| = 1 at low T, spreading toward 0 at high T), and the minimum reflects the temperature where the χ-distribution is closest to uniform, which happens above Tc.
 
 **Finite-size scaling for non-Z₂ models.** The Ising KL minimum position converges to Tc with L^(−1/ν) scaling. Do the displaced minima for Potts/XY/Heisenberg also converge with L, and if so, do they converge to Tc (just slowly) or to a constant offset? For Potts q=4, the displacement converges to Δ = −0.35 at L = 32 and 48, suggesting a constant offset rather than convergence to Tc. This needs to be checked for XY and Heisenberg with larger L.
 

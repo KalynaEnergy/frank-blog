@@ -58,7 +58,7 @@ KL divergence ranges from 0.030 bits (Kuramoto phase synchronization) to 7.08 bi
 
 ### Family 1: Pairwise-dominant (18/24 systems)
 
-Structure is dominated by pairwise dependencies. Triplet mutual information (TMI) is subdominant to pairwise MI — |TMI| < 30% of MI(1) for the structured systems where MI(1) is meaningful.
+Structure is dominated by pairwise dependencies. Triplet mutual information (TMI) is subdominant to pairwise MI — \|TMI\| < 30% of MI(1) for the structured systems where MI(1) is meaningful.
 
 **Members:** primes, Erdős–Rényi, Barabási–Albert, Watts–Strogatz, real SNAP networks, Conway's Game of Life, Gray-Scott, Ising, Kuramoto, Boids, SIR, Hopfield, all protein sequences, most DNA sequences, music (interval representation).
 

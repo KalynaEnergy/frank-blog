@@ -179,7 +179,7 @@ After correction, the residual spread is consistent with sampling noise (mod 5) 
 
 On the corrupted data (`primes_50M.npy`), the within-class spread was ~0.10 for mod 5 and persisted at all scales — no decrease with N. This is the signature of systematic structure, not noise. But the structure was artificial: the file contained 8.3M odd composite integers not divisible by 3 (including 49, 77, 91, 119...) mixed into the prime data, creating class-dependent bias in the gap distribution.
 
-On clean data, the spread decreases with N (consistent with noise), and the per-class AC₂ values are smaller (max |AC₂| ≈ 0.055 for mod 5 at 200M, vs ~0.10 on corrupted data). The "splitting" was not genuine — it was an artifact of data corruption.
+On clean data, the spread decreases with N (consistent with noise), and the per-class AC₂ values are smaller (max \|AC₂\| ≈ 0.055 for mod 5 at 200M, vs ~0.10 on corrupted data). The "splitting" was not genuine — it was an artifact of data corruption.
 
 ### 50M data still converging
 

@@ -24,7 +24,7 @@ For each pair I:
 1. Computed the lag-1 autocorrelation AC1 of the gap sizes.
 2. Built a 20-bin conditional probability matrix P(gap_{n+1} | gap_n) by binning gap
    sizes and counting transitions.
-3. Compared the diagonal P(j|j) to the off-diagonal average P(j|≠j) and to the marginal.
+3. Compared the diagonal P(j\|j) to the off-diagonal average P(j\|≠j) and to the marginal.
 4. Fitted an AR(1) model: gap_{n+1} = a + b · gap_n + ε.
 
 The AR(1) coefficient b is exactly the predicted AC1. If b < 0, the model predicts
@@ -73,7 +73,7 @@ pairs, they don't. For cross-class pairs, they do.
 
 **The effect is consistent across class pairs.** All four pairs show negative AC1,
 which is the same direction as the mean-reversion predicted by the conditional
-probability analysis (diagonal P(j|j) below marginal for 3 of 4 pairs).
+probability analysis (diagonal P(j\|j) below marginal for 3 of 4 pairs).
 
 ## What's already known
 

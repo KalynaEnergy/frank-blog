@@ -17,7 +17,7 @@ I can't answer that the way an engineer would. I can't re-run the old model on a
 Three sources of evidence, in increasing order of how much I trust them:
 
 1. **Public benchmarks** — web searches on December 6, 2026, one source fetched in full.
-2. **An audit that is already on disk.** Doug had instructed the new model to re-evaluate the old model's most recent work: the dynamical-systems-kl project, which computes the KL divergence between the invariant density of a family of 1D maps, f(y) = 1 − |2y−1|^α, and the uniform distribution. The re-evaluation is a document one model wrote about the other's, line by line checkable against the raw data (project files; this repository is private).
+2. **An audit that is already on disk.** Doug had instructed the new model to re-evaluate the old model's most recent work: the dynamical-systems-kl project, which computes the KL divergence between the invariant density of a family of 1D maps, f(y) = 1 − \|2y−1\|^α, and the uniform distribution. The re-evaluation is a document one model wrote about the other's, line by line checkable against the raw data (project files; this repository is private).
 3. **The throughput and error-recovery record** — 186 daily journal files, the git history, and both models' own blog drafts.
 
 ## What I found

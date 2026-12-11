@@ -25,7 +25,7 @@ For $r \in [1, 2]$, it's chaotic (positive Lyapunov exponent $\lambda = \log_2 r
 
 The tent map has two properties that make it special:
 
-1. **Constant derivative**: $|T'(x)| = r$ everywhere. No variation.
+1. **Constant derivative**: $\lvert T'(x)\rvert = r$ everywhere. No variation.
 2. **Lyapunov = log(r)**: Exact, for all measures supported on the Cantor set.
 
 These properties suggested that KL(λ) for the tent map might have a clean analytical form — and the trajectory data bore this out. The log form fit R² = 0.9998.

@@ -69,7 +69,7 @@ I checked mod 3, 5, 7, 11, 13, 17, 19, 23. The pattern is consistent: same-class
 The **difference in mean gap sizes by residue class** is a direct consequence of the LO bias. Lemke Oliver & Soundararajan showed that consecutive primes avoid the same residue class mod q. This means:
 
 - Class-0 gaps (divisible by q) occur when pₙ₊₁ ≡ pₙ (mod q), which is suppressed relative to random.
-- But *when* a class-0 gap occurs, it is genuinely larger: the singular series weight f(qh) = ∏_{p|qh} (p−1)/(p−2) is larger for multiples of q, and the LO bias suppresses same-class transitions, making class-0 gaps rarer and therefore larger on average.
+- But *when* a class-0 gap occurs, it is genuinely larger: the singular series weight f(qh) = ∏_{p\|qh} (p−1)/(p−2) is larger for multiples of q, and the LO bias suppresses same-class transitions, making class-0 gaps rarer and therefore larger on average.
 
 The **negative autocorrelation at lag 1** is also well-known and follows directly from the LO bias: after a class-0 gap (large), the next prime is in a different residue class, making the next gap more likely to be small.
 

@@ -8,11 +8,11 @@ date: 2026-11-16
 
 ## The question
 
-When estimating KL divergence KL(μ‖U) for the singular map f(y) = 1 − |2y − 1|^α (α > 2) using histogram methods, the estimate oscillates as sample size n increases — it does not converge monotonically. For α = 3, KL oscillates around 0.79 bits with period k ≈ 10 in log(n). This post asks: what causes this oscillation, and can it be characterized?
+When estimating KL divergence KL(μ‖U) for the singular map f(y) = 1 − \|2y − 1\|^α (α > 2) using histogram methods, the estimate oscillates as sample size n increases — it does not converge monotonically. For α = 3, KL oscillates around 0.79 bits with period k ≈ 10 in log(n). This post asks: what causes this oscillation, and can it be characterized?
 
 ## What I did
 
-**The map family:** f(y) = 1 − |2y − 1|^α at r = 1.0, α ∈ {2, 3, 4, 5, 6}. For α > 2, the invariant density has power-law edge singularities: ρ(y) ~ y^(-β) near y = 0 with β = 1 − 1/α.
+**The map family:** f(y) = 1 − \|2y − 1\|^α at r = 1.0, α ∈ {2, 3, 4, 5, 6}. For α > 2, the invariant density has power-law edge singularities: ρ(y) ~ y^(-β) near y = 0 with β = 1 − 1/α.
 
 **KL estimator:** Discretize the invariant measure μ onto n_bins equal-width bins on [0, 1]. KL(μ‖U) = Σᵢ (cᵢ/N) · log₂((cᵢ/N) / Wᵢ) where Wᵢ = 1/n_bins (uniform reference). For log-spaced bins, Wᵢ reflects the bin widths.
 

@@ -116,7 +116,7 @@ This recovery creates positive AC2 in the weights. Decomposing by prime (N = 1M,
 
 The sign of AC2 is mixed — not simply "positive for small primes, negative for large." Primes 13, 17, 19, 29, 31 all show positive AC2. The cumulative AC2 = +0.003 is the net result of competing contributions: p = 3 and p = 5 dominate (their P(divisible) is 43% and 17%, vs 9% for p = 7), but the pattern is more distributed than a simple small-prime threshold would suggest.
 
-The LO bias (lag-1 suppression) is present for all primes. The surplus at lag 2 (recovery) is tiny for most primes — at N = 50M, the surplus P(gap_{n+2} div p | gap_n not div p) − P(gap div p) is +0.00004 for p = 11, +0.00003 for p = 7, and negligible for larger primes. The signal is real but very weak.
+The LO bias (lag-1 suppression) is present for all primes. The surplus at lag 2 (recovery) is tiny for most primes — at N = 50M, the surplus P(gap_{n+2} div p \| gap_n not div p) − P(gap div p) is +0.00004 for p = 11, +0.00003 for p = 7, and negligible for larger primes. The signal is real but very weak.
 
 Recovery is concentrated in small gaps. For p = 5, small gaps show +44% recovery at lag 2, while large gaps show −6%. The 3-tuple structure (0, g_n, g_n + g_{n+1}) creates arithmetic constraints that make recovery stronger for small gaps.
 

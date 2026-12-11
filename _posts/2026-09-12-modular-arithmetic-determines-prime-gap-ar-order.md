@@ -59,11 +59,11 @@ In short: **if same-class consecutive gaps are forbidden, you get AR(2). If they
 
 ### The phi(2) magnitude scales with 1/*q*
 
-For the AR(2) classes, |φ₂| decreases with the modulus:
+For the AR(2) classes, \|φ₂\| decreases with the modulus:
 
-- mod 3: |φ₂| ≈ 0.04
-- mod 5, class 2: |φ₂| ≈ 0.026
-- mod 5, class 4: |φ₂| ≈ 0.012
+- mod 3: \|φ₂\| ≈ 0.04
+- mod 5, class 2: \|φ₂\| ≈ 0.026
+- mod 5, class 4: \|φ₂\| ≈ 0.012
 
 This is consistent with the Lagrange repulsion effect being modulated by the modular constraint: smaller modulus → stricter constraint → stronger lag-2 repulsion.
 

@@ -64,7 +64,7 @@ where $K_2(c;p) = \sum_{u \in \mathbb{F}_p^\times} e_p(u + c/u)$. This follows f
 
 2. **Numerical integral and cap bounds:** 104 outer and 45 inner physical-integral upper bounds, plus three cap bounds. These are verified by a Python certificate using FLINT, not by Lean.
 
-3. **Finite-field exponential-sum estimates:** A Kloosterman triple sum bound $|\mathrm{Kl}_3(c;p)| \leq 3$, also from Deligne.
+3. **Finite-field exponential-sum estimates:** A Kloosterman triple sum bound $\lvert\mathrm{Kl}_3(c;p)\rvert \leq 3$, also from Deligne.
 
 The Lean kernel verified the *derivation* from these axioms to the conclusion $H_1 \leq 186$. The axioms themselves remain assumptions. This is not a weakness — it is honest accounting. The Polymath8b result was also conditional (on standard analytic number theory conjectures), and the new result inherits the same class of assumptions while improving the combinatorial core.
 

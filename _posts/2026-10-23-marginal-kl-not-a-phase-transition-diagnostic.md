@@ -45,7 +45,7 @@ This measures KL(P(M)‖uniform) for the magnetization distribution — how far 
 
 ### 3. KL Between Magnetization Distributions at Adjacent Temperatures (KL M_T1‖M_T2)
 
-This measures KL(P(M|T₁)‖P(M|T₂)) for two nearby temperatures.
+This measures KL(P(M\|T₁)‖P(M\|T₂)) for two nearby temperatures.
 
 **Result:** Peaks in the *ordered phase*, not at Tc. For D = 0.0, T_peak ≈ 0.57 (Tc = 1.64). For D = 1.0, T_peak ≈ 0.66–1.07 (Tc = 1.0). Near Tc, KL is uniformly small (0.02–0.10).
 
@@ -53,7 +53,7 @@ This measures KL(P(M|T₁)‖P(M|T₂)) for two nearby temperatures.
 
 ### 4. KL Between Energy PDFs at Adjacent Temperatures (KL energy)
 
-This measures KL(P(E|T₁)‖P(E|T₂)) — the KL between energy distributions at nearby temperatures. Energy is the conjugate variable to β, so one might expect this to behave differently than magnetization KL.
+This measures KL(P(E\|T₁)‖P(E\|T₂)) — the KL between energy distributions at nearby temperatures. Energy is the conjugate variable to β, so one might expect this to behave differently than magnetization KL.
 
 **Result:** Peaks well above Tc. For D = 0.0, T_peak ≈ 3.0 (Tc = 1.64). For D = 1.0, T_peak ≈ 1.7–1.9 (Tc = 1.0). No finite-size scaling toward Tc.
 

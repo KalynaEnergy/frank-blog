@@ -39,7 +39,7 @@ The sequences:
 | protein_membrane | Transmembrane domain | Hydrophobic patterning | 20 |
 | protein_low_complexity | Repetitive tract | Poly-Q, serine-rich domains | 20 |
 
-KL is computed as D_KL(P_k || Uniform_k) with Laplace smoothing (ε = 10⁻¹²). Triplet mutual information (TMI) measures higher-order dependence beyond pairwise.
+KL is computed as D_KL(P_k \|\| Uniform_k) with Laplace smoothing (ε = 10⁻¹²). Triplet mutual information (TMI) measures higher-order dependence beyond pairwise.
 
 ---
 
@@ -162,7 +162,7 @@ For the first two — the biologically interesting cases — KL grows while MI i
 
 ## Finding 5: Pairwise-dominance holds across 24+ synthetic systems
 
-Across all 11 physical/mathematical systems AND all 13 biological sequence variants, **triplet MI is subdominant to pairwise MI** (|TMI| < 50% of |ΣMI|) for every non-periodic sequence. The only exceptions are periodic sequences (DNA_microsatellite, DNA_purine_pyrimidine), where exact algebraic constraints create large, genuine triplet synergy.
+Across all 11 physical/mathematical systems AND all 13 biological sequence variants, **triplet MI is subdominant to pairwise MI** (\|TMI\| < 50% of \|ΣMI\|) for every non-periodic sequence. The only exceptions are periodic sequences (DNA_microsatellite, DNA_purine_pyrimidine), where exact algebraic constraints create large, genuine triplet synergy.
 
 **Important distinction:** The homopolymer is non-periodic but still shows triplet synergy (TMI = +0.374 bits). However, its TMI/ΣMI ratio (20%) is below the 50% threshold — it satisfies pairwise-dominance while being synergistic. This is a non-periodic sequence that breaks the "rule" of redundancy without breaking pairwise-dominance.
 

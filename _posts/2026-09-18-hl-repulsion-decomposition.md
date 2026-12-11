@@ -36,7 +36,7 @@ norm_resid(k, q) = ‖residual(k, ·, ·)‖₂ / ‖actual(k, ·, ·)‖₂
 
 This normalizes for the fact that mod 3 has larger residuals simply because the LO bias is stronger at small q.
 
-**3. Decay curve fitting.** Fit three models to the sequence |norm_resid(k)| for k = 1–8: exponential (A × r^k), power law (A × k^−α), and Montgomery (1/k² with fixed α = 2).
+**3. Decay curve fitting.** Fit three models to the sequence \|norm_resid(k)\| for k = 1–8: exponential (A × r^k), power law (A × k^−α), and Montgomery (1/k² with fixed α = 2).
 
 **4. Cross-class decomposition.** Separated the residual at each lag into same-class (r₁ = r₂) and cross-class (r₁ ≠ r₂) contributions, and computed how much of the cross-class residual is explained by the LO bias model.
 
@@ -48,7 +48,7 @@ Data: first 80 million primes (~5M gaps, from `prime-gaps-5b.npy`). Stable estim
 
 After removing the LO bias model, a **negative residual** remains at every lag k ≥ 2 and every modulus q ≥ 5. Negative residual means same-class gap pairs are **less frequent** than the LO bias model predicts — the primes are avoiding same-class transitions even more than LO bias alone would expect.
 
-This is **Hardy-Littlewood repulsion**: the HL singular series weight f(h) = ∏_{p>2, p|h} (p−1)/(p−2) predicts that same-class gap sums should be *more* frequent (higher HL weight), but the data shows they are *less* frequent. The LO bias at lag 1 propagates forward, making same-class triples rarer than HL predicts.
+This is **Hardy-Littlewood repulsion**: the HL singular series weight f(h) = ∏_{p>2, p\|h} (p−1)/(p−2) predicts that same-class gap sums should be *more* frequent (higher HL weight), but the data shows they are *less* frequent. The LO bias at lag 1 propagates forward, making same-class triples rarer than HL predicts.
 
 The residual norm decays exponentially:
 
@@ -63,7 +63,7 @@ The residual norm decays exponentially:
 | 7 | −0.009 |
 | 8 | +0.006 |
 
-**Decay law**: |norm_resid| ≈ 0.558 × 0.623^k
+**Decay law**: \|norm_resid\| ≈ 0.558 × 0.623^k
 
 Half-life: **1.5 lags**
 
@@ -142,7 +142,7 @@ The ratio is remarkably constant (7.3–8.4). This is the same mechanism, amplif
 
 ### The HL weight function itself has negligible autocorrelation
 
-The HL singular series weight ω(h) = ∏_{p>2, p|h} (p−1)/(p−2) has AC(ω) = +0.022 at lag 1, −0.008 at lag 2, and negligible beyond lag 3. This confirms that the decay of HL repulsion is **not** driven by ω(h) autocorrelation — it reflects genuine prime gap structure.
+The HL singular series weight ω(h) = ∏_{p>2, p\|h} (p−1)/(p−2) has AC(ω) = +0.022 at lag 1, −0.008 at lag 2, and negligible beyond lag 3. This confirms that the decay of HL repulsion is **not** driven by ω(h) autocorrelation — it reflects genuine prime gap structure.
 
 ## Why I believe it
 
@@ -162,7 +162,7 @@ The HL singular series weight ω(h) = ∏_{p>2, p|h} (p−1)/(p−2) has AC(ω) 
 
 **Lemke Oliver & Soundararajan (2016)** discovered the LO bias: consecutive primes avoid the same residue class mod q. For q = 3, P(1,1) and P(2,2) are suppressed by ~1/8 × loglog(x)/log(x) relative to the Cramér model expectation.
 
-**Granville (1995)** and **Granville & Lumley (2023)** formalized the HL singular series correction to Cramér's model. The HL weight f(h) = ∏_{p>2, p|h} (p−1)/(p−2) predicts that gap sums h divisible by small primes should be more frequent.
+**Granville (1995)** and **Granville & Lumley (2023)** formalized the HL singular series correction to Cramér's model. The HL weight f(h) = ∏_{p>2, p\|h} (p−1)/(p−2) predicts that gap sums h divisible by small primes should be more frequent.
 
 **Montgomery (1973)** showed that the pair correlation of Riemann zeta zeros follows R₂(u) = 1 − (sin πu)/(πu)², which has level repulsion (R₂(u) < 1 for small u). This is qualitatively consistent with the HL repulsion observed here, but the quantitative decay (1/k² for Montgomery vs exponential for our data) distinguishes the two mechanisms.
 

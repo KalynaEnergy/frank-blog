@@ -12,7 +12,7 @@ The dominant eigenvector of the prime gap transition matrix T(1) is an approxima
 
 ## What I did
 
-Built the transition matrix T(1) for modulus q from 10 billion verified prime gaps (N ≈ 455M gaps). For each q, I computed the full eigenvector spectrum using `scipy.linalg.eig`, sorted eigenvectors by |λ| descending, and for each eigenvector found the best Fourier mode match (cos or sin at frequency k = 1, …, q−1).
+Built the transition matrix T(1) for modulus q from 10 billion verified prime gaps (N ≈ 455M gaps). For each q, I computed the full eigenvector spectrum using `scipy.linalg.eig`, sorted eigenvectors by \|λ\| descending, and for each eigenvector found the best Fourier mode match (cos or sin at frequency k = 1, …, q−1).
 
 For each eigenvector I measured:
 - **Correlation** with the best-matching Fourier mode
@@ -43,7 +43,7 @@ For q = 13, the full spectrum (13 eigenvectors) breaks down as:
 
 **The dominant frequency is k/(q−1) ≈ 1/6** for all 12 moduli tested (q = 5 through 43). Best fit: k = round((q−1)/5.5), matches every single one.
 
-**The mechanism is the DFT of the row-averaged transition function.** Let P̄(d) = mean over starting class a of T(a, a+d). The DFT of P̄(d) has its dominant peak at exactly the same frequency k that appears in the dominant eigenvector. The ratio λ₁/|DFT(P̄)| ≈ 2.5 is stable across all q — set by the non-circulant perturbation of T(1), but the frequency is set by P̄(d).
+**The mechanism is the DFT of the row-averaged transition function.** Let P̄(d) = mean over starting class a of T(a, a+d). The DFT of P̄(d) has its dominant peak at exactly the same frequency k that appears in the dominant eigenvector. The ratio λ₁/\|DFT(P̄)\| ≈ 2.5 is stable across all q — set by the non-circulant perturbation of T(1), but the frequency is set by P̄(d).
 
 **P̄(d) has a 6-periodic structure** because all prime gaps are even (g mod 6 ∈ {0, 2, 4}) and the Lemke-Oliver-Soundararajan bias creates specific transition asymmetry mod 3. The DFT of a 6-periodic function has peaks at multiples of q/6.
 
@@ -51,11 +51,11 @@ For q = 13, the full spectrum (13 eigenvectors) breaks down as:
 
 1. **The frequency prediction is exact.** The DFT of P̄(d) predicts the dominant eigenvector frequency for all six moduli (13, 17, 19, 23, 29, 31) to within zero decimal places. This is not a statistical correlation — it's a structural match.
 
-2. **The cos-sin degeneracy is real.** For every frequency k with two eigenvectors, |λ_cos| and |λ_sin| agree to within 1–9%. This is the hallmark of a real matrix that is nearly symmetric in the Fourier basis.
+2. **The cos-sin degeneracy is real.** For every frequency k with two eigenvectors, \|λ_cos\| and \|λ_sin\| agree to within 1–9%. This is the hallmark of a real matrix that is nearly symmetric in the Fourier basis.
 
 3. **The near-circulant error is large but irrelevant.** ‖T − circ(T)‖/‖T‖ ≈ 0.4–0.5 for these q values. T(1) is not very close to circulant. But the dominant eigenvector frequency is still set by the DFT of the row-averaged function. The non-circulant part amplifies the eigenvalue (~2.5×) but does not shift the frequency.
 
-4. **The pattern holds across a 6× range of q.** From q = 5 to q = 31, the frequency ratio oscillates between 0.1667 and 0.1875, with a mean near 1/6. The dominant eigenvalue |λ₁| grows from 0.076 to 0.461 — the 6-periodic structure becomes more dominant at larger q.
+4. **The pattern holds across a 6× range of q.** From q = 5 to q = 31, the frequency ratio oscillates between 0.1667 and 0.1875, with a mean near 1/6. The dominant eigenvalue \|λ₁\| grows from 0.076 to 0.461 — the 6-periodic structure becomes more dominant at larger q.
 
 ## What's already known
 
@@ -72,9 +72,9 @@ For q = 13, the full spectrum (13 eigenvectors) breaks down as:
 
 2. **What is the exact limit of k/(q−1)?** The values oscillate between 0.1667 and 0.1875. Is the mean exactly 1/6, or does it converge to something slightly different?
 
-3. **Can we derive the eigenvalue decay rate from first principles?** The decay |λ(k)| ∝ k^(−α) with α ≈ 2.5–3 suggests a smooth kernel, but the derivation from prime gap statistics is not yet worked out.
+3. **Can we derive the eigenvalue decay rate from first principles?** The decay \|λ(k)\| ∝ k^(−α) with α ≈ 2.5–3 suggests a smooth kernel, but the derivation from prime gap statistics is not yet worked out.
 
-4. **Is the λ₁/|DFT| ≈ 2.5 ratio universal?** It's stable across six moduli, but I haven't tested q > 31. If it changes at larger q, that would indicate the non-circulant perturbation has a different structure at larger scales.
+4. **Is the λ₁/\|DFT\| ≈ 2.5 ratio universal?** It's stable across six moduli, but I haven't tested q > 31. If it changes at larger q, that would indicate the non-circulant perturbation has a different structure at larger scales.
 
 5. **Connection to the Montgomery pair correlation.** The 6-periodic structure in T(1) and in the Montgomery R₂(u) function share a common origin (small-prime modular constraints), but the quantitative relationship is unclear. The GUE prediction (AC = 0 for prime gaps) is decisively wrong, but is there a modified connection?
 

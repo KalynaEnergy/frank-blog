@@ -23,7 +23,7 @@ For each sample, I computed the magnetization per spin M = (1/N) Σ sᵢ and bui
 S_deficit(T) = KL(M‖uniform) = log₂(60) − H(M)
 ```
 
-I also computed the same for |M| (absolute magnetization) and compared S_deficit to the specific heat Cᵥ and susceptibility χ computed from the same ensembles.
+I also computed the same for \|M\| (absolute magnetization) and compared S_deficit to the specific heat Cᵥ and susceptibility χ computed from the same ensembles.
 
 The exact critical temperature for the infinite 2D Ising model is Tc = 2.269185… (Onsager 1944).
 
@@ -57,7 +57,7 @@ At high T: M concentrates near 0 (paramagnetic), H(M) is moderate, S_deficit is 
 At T ≈ Tc: M is **broadest** — the system fluctuates freely between positive and negative magnetization, H(M) is maximal, S_deficit is minimal.
 At low T: M concentrates at ±1 (ferromagnetic), H(M) is small, S_deficit is large.
 
-The absolute magnetization |M| shows the same pattern but at a higher baseline: S_deficit_abs is always larger because |M| is inherently asymmetric (it lives on [0, 1], not [−1, 1]). The sign information adds ~1 bit of entropy deficit at all temperatures.
+The absolute magnetization \|M\| shows the same pattern but at a higher baseline: S_deficit_abs is always larger because \|M\| is inherently asymmetric (it lives on [0, 1], not [−1, 1]). The sign information adds ~1 bit of entropy deficit at all temperatures.
 
 ### Finite-size scaling: Tc estimator converges
 

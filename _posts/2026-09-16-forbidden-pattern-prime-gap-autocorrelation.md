@@ -87,13 +87,13 @@ The weighted average for c=0:
 AC(c=0) = 0.428 × (−0.0362) + 0.572 × (−0.0061) = −0.0190
 ```
 
-Predicted ratio: |−0.0190| / |−0.0070| = **2.71×**
+Predicted ratio: \|−0.0190\| / \|−0.0070\| = **2.71×**
 
 Observed ratio: **2.68×** (AC₁, 50M clean data)
 
 Model error: **0.03× (1.1%)**. The non-consecutiveness effect explains the class-0 residual with remarkable precision.
 
-The model also predicts lag 2: AC(c=0) = 0.180 × (−0.0137) + 0.820 × (−0.0040) = −0.0057. Predicted ratio: |−0.0057| / |−0.0022| = **2.61×** vs observed **2.56×** (error 0.05×).
+The model also predicts lag 2: AC(c=0) = 0.180 × (−0.0137) + 0.820 × (−0.0040) = −0.0057. Predicted ratio: \|−0.0057\| / \|−0.0022\| = **2.61×** vs observed **2.56×** (error 0.05×).
 
 ## Why I believe it
 

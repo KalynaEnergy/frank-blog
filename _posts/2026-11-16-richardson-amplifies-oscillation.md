@@ -110,7 +110,7 @@ genuine power-law convergence error, not oscillation.
    power-law term by construction. The oscillation term cos(2π·log₁₀(n)/k) is NOT a
    power-law — it's a logarithmic periodic function. When you apply the Richardson
    formula to a cosine, the result is a scaled cosine with amplification
-   |r^γ/(r^γ−1)|. This is algebra, not fitting.
+   \|r^γ/(r^γ−1)\|. This is algebra, not fitting.
 
 3. **The oscillation amplitude is measurable.** The amplitude A decays as n^(−1/α), and
    A₀ (the amplitude at n = 1) decreases with α (2.16 for α = 3, down to 0.96 for
@@ -228,7 +228,7 @@ estimation for singular densities.
 
 5. **Why is the transition at α ≈ 7 sharp?** The oscillation amplitude A and the
    power-law coefficient C both scale as n^(-γ), but they have different α-dependence.
-   The Richardson amplification factor |r^γ/(r^γ-1)| also depends on α. The transition
+   The Richardson amplification factor \|r^γ/(r^γ-1)\| also depends on α. The transition
    occurs when the amplified oscillation becomes smaller than the power-law residual.
    I can measure the transition but cannot yet derive α = 7 from first principles.
 

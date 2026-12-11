@@ -86,7 +86,7 @@ The Cramér-Granville model — the standard null hypothesis for prime gap stati
 
 This does not mean the model is "wrong" in any deep sense. It means the model captures one aspect of prime structure (sieve admissibility) but misses another (residue-class coupling through LO bias). The sieve creates positive correlation; the LO bias creates negative. The LO bias wins.
 
-The effect size is small: |gAC1| ≈ 0.03. But it is real, systematic, and reproducible across scales.
+The effect size is small: \|gAC1\| ≈ 0.03. But it is real, systematic, and reproducible across scales.
 
 ## The Honest Conclusion
 

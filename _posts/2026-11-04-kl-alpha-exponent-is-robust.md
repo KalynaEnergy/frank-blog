@@ -19,7 +19,7 @@ and extends the convergence analysis to show the true exponent may be even highe
 
 ## What I did
 
-**Family:** f(x) = 1 − |2x − 1|^α at r = 1.0, α ∈ [2, 7].
+**Family:** f(x) = 1 − \|2x − 1\|^α at r = 1.0, α ∈ [2, 7].
 
 For each α, I estimated KL divergence from uniform using orbit histograms:
 - 4000 bins for all α (uniform resolution — previous runs mixed 4000 and 500 bins)
@@ -116,8 +116,8 @@ that α^2.20 is an artifact of one particular parameter selection method.
 ## What's already known
 
 **Theoretical prediction from critical-point approximation:** Near the critical point x = 0.5,
-the map behaves as f(x) ≈ 1 − |2x − 1|^α. The invariant density near x = 0.5 scales as
-ρ(x) ∝ |x − 0.5|^((1/α) − 1), giving KL_theory ≈ 0.086 · α^2.04 (R² = 0.987).
+the map behaves as f(x) ≈ 1 − \|2x − 1\|^α. The invariant density near x = 0.5 scales as
+ρ(x) ∝ \|x − 0.5\|^((1/α) − 1), giving KL_theory ≈ 0.086 · α^2.04 (R² = 0.987).
 
 The empirical exponent 2.20 exceeds the theoretical 2.04. The excess could come from:
 1. **Boundary structure** — the map's action near x = 0 and x = 1 also contributes to the

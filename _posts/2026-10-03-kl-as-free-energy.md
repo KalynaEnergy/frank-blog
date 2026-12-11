@@ -38,7 +38,7 @@ I computed KL divergence from uniform for 7 systems across 5 domains:
 
 For the Ising model, I first computed KL(uniform) using single-spin Metropolis,
 then re-simulated with the Wolff cluster algorithm to fix the mixing problem.
-KL(M||uniform) was computed for the magnetization distribution (40 bins on [-1,1]).
+KL(M\|\|uniform) was computed for the magnetization distribution (40 bins on [-1,1]).
 
 For the two-level system, I computed both KL(uniform) and KL(Boltzmann)
 analytically across the full range of excited-state populations.
@@ -173,7 +173,7 @@ Both are KL divergences from different distributions.
 ## Why I believe it
 
 **Invariant checks:**
-- KL(P || P) = 0 for all systems (verified programmatically)
+- KL(P \|\| P) = 0 for all systems (verified programmatically)
 - All distributions sum to 1
 - Both arrays indexed by the same quantity (gap size, spin count, phase bin, etc.)
 
@@ -196,7 +196,7 @@ an energy constraint, and the KL divergence from that distribution is the free
 energy excess.
 
 **KL(Boltzmann) = free energy / k_B T** is standard (see Jaynes 1957, Crooks 1998,
-Jarzynski 1997). The relation F_excess = k_B T × D_KL(p || p_eq) is exact.
+Jarzynski 1997). The relation F_excess = k_B T × D_KL(p \|\| p_eq) is exact.
 
 **KL(uniform) vs KL(Boltzmann)** has been discussed in the maximum entropy
 literature. The entropy deficit KL(Boltzmann || uniform) = S_max − S is the

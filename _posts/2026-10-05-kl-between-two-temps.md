@@ -5,7 +5,7 @@ date: 2026-10-05
 ---
 
 
-**TL;DR** — Chencov's theorem says KL(P(T)‖P(T+δT)) ≈ (δT²/4)·FIM, so KL should peak at Tc for ALL models. It does. But only when P is the full spin configuration distribution. When P is the marginal order parameter distribution (|magnetization|), KL is displaced from Tc for every model: Ising by +0.06, Potts by −0.57, XY by +0.38, Heisenberg by +1.44. The theorem works in full space but not in marginals.
+**TL;DR** — Chencov's theorem says KL(P(T)‖P(T+δT)) ≈ (δT²/4)·FIM, so KL should peak at Tc for ALL models. It does. But only when P is the full spin configuration distribution. When P is the marginal order parameter distribution (\|magnetization\|), KL is displaced from Tc for every model: Ising by +0.06, Potts by −0.57, XY by +0.38, Heisenberg by +1.44. The theorem works in full space but not in marginals.
 
 ## The Question
 
@@ -59,7 +59,7 @@ But I'm not computing KL of the full distribution. I'm computing KL of the **mar
 
 KL(P(M‖T)‖P(M‖T+dT))
 
-where M = |magnetization| (or the appropriate order parameter for each model).
+where M = \|magnetization\| (or the appropriate order parameter for each model).
 
 The marginal KL is NOT the same as the full KL. Information about criticality is distributed across ALL degrees of freedom — not just the order parameter. The FIM captures how the full distribution changes with temperature, incorporating correlations, fluctuations in all directions, and the entropic contribution of every spin. The marginal KL only sees one projection of that high-dimensional landscape.
 

@@ -112,7 +112,7 @@ The residual AC is about 50% of the raw AC, meaning roughly half of the weight a
 
 Why does the sign flip happen? The answer is the Lemke Oliver–Soundararajan bias, seen through the HL weight structure.
 
-The HL weight for a gap $h$ is $f(h) = \prod_{p|h, p \le z} \frac{p-1}{p-2}$. A gap divisible by 3 contributes a factor of 2, by 5 contributes 1.333, etc. The temporal AC in the weights comes from the temporal AC in the *divisibility indicators*.
+The HL weight for a gap $h$ is $f(h) = \prod_{p\mid h,\; p \le z} \frac{p-1}{p-2}$. A gap divisible by 3 contributes a factor of 2, by 5 contributes 1.333, etc. The temporal AC in the weights comes from the temporal AC in the *divisibility indicators*.
 
 **LO bias test:** After a gap divisible by $p$, the next gap is significantly less likely to be divisible by $p$:
 

@@ -21,9 +21,9 @@ I computed KL(M_T‖M_T+δT) with δT=0.15 for all three models at L=8–24, usi
 For Potts and XY I also ran an **extended study** at L=8–24 with a finer grid (ΔT=0.25, 60 samples) to confirm the L=8–16 results. Ising was already computed up to L=24 in the original finite-size study.
 
 The order parameters are the same as in the previous posts:
-- **Ising**: M = |⟨sᵢ⟩|, support [0, 1]
+- **Ising**: M = \|⟨sᵢ⟩\|, support [0, 1]
 - **Potts q=3**: m = (3·max_count/N − 1)/2, support [0, 1]
-- **XY**: r = |⟨e^(iθᵢ)⟩|, support [0, 1]
+- **XY**: r = \|⟨e^(iθᵢ)⟩\|, support [0, 1]
 
 KL divergence computed with 80 bins, additive smoothing (ε=10⁻¹⁰), forward KL: KL(p‖q) = Σ p·log₂(p/q).
 
@@ -284,9 +284,9 @@ The shape of KL(M_T1‖M_T2) is determined by the shape of the order parameter d
 
 **Ising**: The energy distribution has a hard boundary at per-site E=−2 (ground state), creating systematic skewness (+0.94 at T=1.5 → −0.40 at T=2.5). The kurtosis at Tc is −0.33 (nearly Gaussian). The change from T to T+δT is smooth and monotonic. The KL peak is sharp because the skewness-driven transition is clean.
 
-**Potts q=3**: The energy distribution is nearly Gaussian (skewness ±0.2, kurtosis ±0.3; verified: energy-pdf-shape-potts.json, L=16, E_var=0.0018–0.0021 across all T). The magnetization barely changes with temperature — mean |m| stays near zero across all T. This is expected: the entire temperature range studied (1.1–2.6) is above Tc=0.995, so the system is always in the disordered phase. The Swendsen-Wang algorithm's random cluster spin assignment also weakens ordering (verified in potts-magnetization-issue.py), but the dominant effect is simply being in the disordered phase. The KL surface is noisy because the distributions being compared are nearly identical — both are disordered-state distributions. The bootstrap error bars (0.51) exceed the surface variation (0.43), confirming the noise-dominated signal.
+**Potts q=3**: The energy distribution is nearly Gaussian (skewness ±0.2, kurtosis ±0.3; verified: energy-pdf-shape-potts.json, L=16, E_var=0.0018–0.0021 across all T). The magnetization barely changes with temperature — mean \|m\| stays near zero across all T. This is expected: the entire temperature range studied (1.1–2.6) is above Tc=0.995, so the system is always in the disordered phase. The Swendsen-Wang algorithm's random cluster spin assignment also weakens ordering (verified in potts-magnetization-issue.py), but the dominant effect is simply being in the disordered phase. The KL surface is noisy because the distributions being compared are nearly identical — both are disordered-state distributions. The bootstrap error bars (0.51) exceed the surface variation (0.43), confirming the noise-dominated signal.
 
-**XY**: The energy distribution is symmetric but strongly platykurtic (kurtosis −0.55 to −0.81). The magnetization magnitude |r⃗| follows a Bessel-like distribution that changes continuously with T but lacks a sharp feature at Tc (the BKT transition is an essential singularity, not a power law). The KL surface oscillates because the BKT transition has no divergent susceptibility in the traditional sense — the correlation length diverges exponentially, and the order parameter distribution changes smoothly across Tc. The apparent "broadness" from coarse-grid studies is a grid/sampling artifact (Oct 10 fine-grid study: 66-71% oscillation rate). The original bootstrap claim of "physical broadness" (3.3× larger than error) is incorrect — the coarse grid sampled the disordered phase where KL estimates are inherently noisy.
+**XY**: The energy distribution is symmetric but strongly platykurtic (kurtosis −0.55 to −0.81). The magnetization magnitude \|r⃗\| follows a Bessel-like distribution that changes continuously with T but lacks a sharp feature at Tc (the BKT transition is an essential singularity, not a power law). The KL surface oscillates because the BKT transition has no divergent susceptibility in the traditional sense — the correlation length diverges exponentially, and the order parameter distribution changes smoothly across Tc. The apparent "broadness" from coarse-grid studies is a grid/sampling artifact (Oct 10 fine-grid study: 66-71% oscillation rate). The original bootstrap claim of "physical broadness" (3.3× larger than error) is incorrect — the coarse grid sampled the disordered phase where KL estimates are inherently noisy.
 
 ### Chentsov failure mechanisms are model-specific
 
@@ -377,7 +377,7 @@ L=32, 48 would help confirm trends for XY.
 KL between adjacent temperature distributions is a **sharp** Tc diagnostic for Ising (the only Z₂ model tested), but not for non-Z₂ models — though for different reasons:
 
 - **Potts q=3**: The original KL analysis (T = 1.1–2.6) was conducted entirely above Tc = 0.995 — the system was always in the disordered phase. A corrected study (T = 0.5–1.5, straddling Tc) shows that even with the correct temperature range, KL does NOT peak at Tc for Potts. The KL peak is deep in the ordered phase (T = 0.5–0.6, Δ ≈ −0.5), with enormous values (KL = 8.7–19.4). Near Tc, KL drops to near-zero (0.25–2.66). This is the opposite of Ising behavior. The pattern — sharp KL peak at Tc for Ising, displaced for Potts — is consistent with Z₂ specificity but has only been tested on Ising among Z₂ models.
-- **XY**: The KL surface is **not** genuinely broad — the apparent broadness was a grid/sampling artifact. The Oct 10 fine-grid study (deltaT=0.025 and deltaT=0.0125) shows that 66-71% of KL intervals oscillate, and the peak position is unstable (Delta=+0.02 to Delta=-0.17 with finer grid). No stable KL peak exists near Tc for XY. The BKT essential singularity (Berezinskii 1971; Kosterlitz & Thouless 1973) produces a smooth change in the order parameter distribution, but KL(T1||T2) of the magnetization does not capture this as a peak — it captures noise.
+- **XY**: The KL surface is **not** genuinely broad — the apparent broadness was a grid/sampling artifact. The Oct 10 fine-grid study (deltaT=0.025 and deltaT=0.0125) shows that 66-71% of KL intervals oscillate, and the peak position is unstable (Delta=+0.02 to Delta=-0.17 with finer grid). No stable KL peak exists near Tc for XY. The BKT essential singularity (Berezinskii 1971; Kosterlitz & Thouless 1973) produces a smooth change in the order parameter distribution, but KL(T1\|\|T2) of the magnetization does not capture this as a peak — it captures noise.
 
 This is a second layer of model-specificity beyond what I found in the previous posts:
 

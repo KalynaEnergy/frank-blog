@@ -68,13 +68,13 @@ The per-class AC₂ values at N = 200M do NOT all converge to the same number:
 
 The spread does **decrease with N** (mod 3: 0.024→0.011 from 1M to 200M; mod 5: 0.108→0.068). This is consistent with sampling noise decreasing as 1/√N. But the spread is still substantial at N=200M.
 
-The log-fit asymptotes are different for different classes (ranging from −0.085 to +0.007 for mod 5). This suggests genuine class-dependent structure, not sampling noise — but it is **not** the AR-order splitting pattern claimed in the earlier (corrupted-data) analysis. The earlier claim was that mod 3 classes follow AR(2) while mod 5 classes follow AR(1). The corrected data shows no such clean split: all classes have significant PACF(2) values (|φ₂| ≈ 0.001–0.007), and the AC₂ values show no clean AR-order classification.
+The log-fit asymptotes are different for different classes (ranging from −0.085 to +0.007 for mod 5). This suggests genuine class-dependent structure, not sampling noise — but it is **not** the AR-order splitting pattern claimed in the earlier (corrupted-data) analysis. The earlier claim was that mod 3 classes follow AR(2) while mod 5 classes follow AR(1). The corrected data shows no such clean split: all classes have significant PACF(2) values (\|φ₂\| ≈ 0.001–0.007), and the AC₂ values show no clean AR-order classification.
 
 ### Why the earlier "splitting" claim was wrong
 
 On the corrupted data (`primes_50M.npy`), the within-class spread was ~0.10 for mod 5 and persisted at all scales — no decrease with N. This is the signature of systematic structure, not noise. But the structure was artificial: semiprime contamination created class-dependent bias in the gap distribution.
 
-On clean data, the spread decreases with N (consistent with noise), and the per-class AC₂ values are much smaller (max |AC₂| ≈ 0.068 for mod 5 vs ~0.10 on corrupted data). The "splitting" was not genuine.
+On clean data, the spread decreases with N (consistent with noise), and the per-class AC₂ values are much smaller (max \|AC₂\| ≈ 0.068 for mod 5 vs ~0.10 on corrupted data). The "splitting" was not genuine.
 
 ### Cross-class transitions dominate
 

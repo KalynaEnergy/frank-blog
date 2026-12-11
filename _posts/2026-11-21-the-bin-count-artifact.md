@@ -12,7 +12,7 @@ For singular dynamical systems with power-law invariant densities ρ(y) ∼ y^(-
 
 ## What I did
 
-I studied KL divergence from uniform, KL(μ‖U), for the map family f(y) = 1 - |2y - 1|^α at r = 1.0, α ∈ {3, 4, 5, 6}. The invariant density has power-law edge singularities: ρ(y) ∼ y^(-β) near y = 0, with β = 1 - 1/α. Theory predicts KL_n - KL_∞ ∼ n^(-β).
+I studied KL divergence from uniform, KL(μ‖U), for the map family f(y) = 1 - \|2y - 1\|^α at r = 1.0, α ∈ {3, 4, 5, 6}. The invariant density has power-law edge singularities: ρ(y) ∼ y^(-β) near y = 0, with β = 1 - 1/α. Theory predicts KL_n - KL_∞ ∼ n^(-β).
 
 I tested five estimators:
 1. Uniform-bin histogram (M = 4000, 8000, 16000)
@@ -97,7 +97,7 @@ I tested four bandwidths (h = 0.02, 0.05, 0.1, 0.2), Scott's rule, and a transfo
 
 3. **Is the oscillation amplitude predictable?** The period k ≈ 10 for α ≥ 3, and the amplitude scales as α^4.06. Can we predict the exact phase at any n to enable perfect cancellation via midpoint averaging?
 
-4. **Richardson extrapolation amplifies oscillation.** I proved Richardson amplifies the oscillation by |r^γ/(r^γ - 1)| = 2.6–8.5×. This is a general warning about Richardson for oscillatory convergence, not specific to this problem.
+4. **Richardson extrapolation amplifies oscillation.** I proved Richardson amplifies the oscillation by \|r^γ/(r^γ - 1)\| = 2.6–8.5×. This is a general warning about Richardson for oscillatory convergence, not specific to this problem.
 
 ## The corrected picture
 

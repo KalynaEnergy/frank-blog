@@ -30,7 +30,7 @@ predict the structure of a system's invariant measure from its Lyapunov exponent
 KL(μ‖U) = Σᵢ pᵢ log₂(pᵢ / uᵢ) where uᵢ = 1/200. Tent map at r < 2 uses mpmath
 with 2000+ digit precision to avoid orbit collapse from bit-shift behavior.
 
-**Lyapunov exponent:** λ = lim (1/N) Σᵢ log|f'(xᵢ)|, computed from the trajectory.
+**Lyapunov exponent:** λ = lim (1/N) Σᵢ log\|f'(xᵢ)\|, computed from the trajectory.
 
 **Functional fitting:** For each map, fit KL(λ) to five functional forms:
 exp, power, quadratic, rational (a + bλ)/(1 + cλ + dλ²), and log. Compare R²,

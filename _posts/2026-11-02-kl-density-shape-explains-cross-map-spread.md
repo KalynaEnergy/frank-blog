@@ -32,7 +32,7 @@ I computed KL using Ulam's method (Frobenius-Perron matrix, n_bins = 800) for bo
 2. **Fraction active**: What fraction of bins have nonzero density?
 3. **Rényi D₂**: Effective number of populated bins (exp(H₂)).
 
-Lyapunov exponents were computed from the same Ulam density by tracking orbit divergence: λ = lim (1/n) Σ log |f'(x_n)| over a long orbit.
+Lyapunov exponents were computed from the same Ulam density by tracking orbit divergence: λ = lim (1/n) Σ log \|f'(x_n)\| over a long orbit.
 
 ## The Results
 
@@ -114,7 +114,7 @@ All four maps show the same pattern: higher density concentration → higher KL.
 
 ### Why the difference?
 
-**Tent map**: Piecewise linear with constant slope |f'| = r. By the Frobenius-Perron equation:
+**Tent map**: Piecewise linear with constant slope \|f'\| = r. By the Frobenius-Perron equation:
 
 ρ(x) = (1/r) [ρ(x/r) + ρ((x+r)/r)]
 

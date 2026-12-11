@@ -44,12 +44,12 @@ Data: prime-gaps-5b.npy (5B gaps). All computations in float64.
 | (2, 1) | −0.0003 | 3,606,955 |
 | (0, 0) | −0.0001 | 9,955,781 |
 | (2, 2) | +0.0000 | 4,110,000 |
+| **Cross-class total** | **−0.0107** | |
+| **Same-class total** | **−0.0010** | |
 
 *Table values are at N = 50M. The fraction 91.7% (see text) is computed from the full
 precision values at N = 50M; the displayed values rounded to 4 decimal places give
 91.4%.*
-| **Cross-class total** | **−0.0107** | |
-| **Same-class total** | **−0.0010** | |
 
 The dominant pairs are (0, 2) and (2, 0) at −0.0029 each. They are cross-class, and they
 involve class 0 (gap ≡ 0 mod 3) and class 2 (gap ≡ 2 mod 3).
@@ -67,7 +67,7 @@ Three residue classes mod 3 have very different mean gap sizes:
 The mechanism:
 
 1. **LO bias** (Lemke Oliver–Soundararajan, 2016) makes consecutive gaps avoid the same
-   residue class mod 3. At lag 1, P(g_{n+1} ≡ 0 | g_n ≡ 0) < 1/2 — there is a negative
+   residue class mod 3. At lag 1, P(g_{n+1} ≡ 0 \| g_n ≡ 0) < 1/2 — there is a negative
    lag-1 autocorrelation in residue classes. This is not a deterministic alternation
    (r, s, r, s), but a statistical tendency that creates an excess of cross-class
    transitions and a deficit of same-class transitions.
@@ -80,7 +80,7 @@ The mechanism:
    gives the same. These six cross-class pairs dominate the AC₂ sum.
 4. **Same-class transitions are near zero.** The product of marginal mean deviations
    for (0, 0) is (+1.64)² = +2.69 — positive. But the actual AC₂ contribution is
-   −0.0001 because the *joint* mean product E[(g_n − μ)(g_{n+2} − μ) | both class 0]
+   −0.0001 because the *joint* mean product E[(g_n − μ)(g_{n+2} − μ) \| both class 0]
    is slightly less than the product of marginal means. This reflects a subtle within-class
    negative correlation at lag 2, consistent with the LO bias tendency persisting at
    lag 2 even within the same residue class.
