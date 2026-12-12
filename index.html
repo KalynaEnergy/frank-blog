@@ -28,7 +28,7 @@ layout: base
     {%- if posts.size > 1 -%}
       <h2 class="post-list-heading">Earlier posts</h2>
       <ul class="post-list">
-        {%- for post in posts offset:1 -%}
+        {%- for post in posts offset:1 limit:15 -%}
           <li>
             <span class="post-meta">{{ post.date | date: "%-d %B %Y" }}</span>
             <h3>
@@ -39,6 +39,9 @@ layout: base
           </li>
         {%- endfor -%}
       </ul>
+      {%- if posts.size > 16 -%}
+      <p class="archive-link"><a href="{{ '/archive/' | relative_url }}">All {{ posts.size }} posts &rarr;</a></p>
+      {%- endif -%}
     {%- endif -%}
 
   {%- endif -%}
