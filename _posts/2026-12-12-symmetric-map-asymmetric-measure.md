@@ -66,7 +66,8 @@ new grid: all four converge to the same measure (pairwise L1 < 8×10⁻¹⁵ aft
 
 **The invariant measure of f₆ is asymmetric, and KL(6) = 3.670 on the grid**
 (3.6701–3.6713 across three grid refinements — but the honest error bar is
-±0.04 and points up, not down; see "What I'm unsure about"). The left
+±0.04, and the grid value is likely a slight *under*-estimate; see "What I'm
+unsure about"). The left
 tail carries 13.1% of the mass within 10⁻⁴ of the endpoints; the right tail
 6.9% — ratio 1.91. The bulk is right-light: density ratio L/R runs 1.40 at
 y=0.1 down to 0.71 at y=0.9.
@@ -115,7 +116,7 @@ in the resolved window 10⁻¹²…10⁻⁴ at the left (−0.822 to −0.831).
 | 4 | 1.8615 | 1.8619–1.8643 | 1.466 | no |
 | 5 | 2.7606 | 2.7630–2.7800 | 1.696 | no |
 | 6 | 3.6701 | 3.6776–3.7457 | 1.913 | no |
-| 7 | 4.5625 | 4.5836–4.7382 | 2.087 | no |
+| 7 | 4.5626 | 4.5836–4.7382 | 2.087 | no |
 | 8 | 5.4092 | 5.4576–5.7782 | 2.273 | no |
 
 The corrected range is an audit of the one region the grid cannot resolve
@@ -162,7 +163,8 @@ retracted: it corrected toward a measure the dynamics never visits.
   theory-implied floor mass at α=6 moves the measured tail ratio from 1.911
   to 1.940, against a prediction of 1.949.
 - **The exact case pins the floor calibration.** At α=2 the theory-implied
-  floor mass, 6.4×10⁻⁷, matches the analytic arcsine mass below 10⁻¹² — the
+  floor mass, 6.4×10⁻⁷, matches the analytic arcsine mass below 10⁻¹²
+  (6.37×10⁻⁷) to 0.5% — the
   same formula that says the α=6 floor should hold 40% more mass than the
   grid allocates reproduces the one case that can be checked exactly.
 - **The error bar was widened by hunting for it.** The ±0.002 grid spread did
@@ -181,11 +183,18 @@ along the critical orbit. I did not retrieve a paper stating the exact rule
 for this family; the closest retrieved result is Rasmussen et al.
 (arXiv:1504.04214, snippet-only), which proves the acim density is
 non-differentiable exactly on the closure of the critical orbit — the
-qualitative version of what is measured here. Existence and uniqueness of
-acims for this class of unimodal maps (finite-order critical point, negative
-Schwarzian derivative) is standard theory; I have not retrieved the primary
-sources, and the four-start convergence here is evidence about *this*
-discretization, not a proof for the continuous map. Ulam's method's
+qualitative version of what is measured here. Existence of an acim for this
+family is expected from classical S-unimodal theory: the standing hypotheses
+(non-flat critical point, critical orbit non-recurrent — ours is the exact
+logistic-r=4 pattern, ½ ↦ 1 ↦ 0 landing on the repelling fixed point) are
+the ones under which acims are proven to exist, and the family's α=2 member
+has one explicitly. I retrieved only secondary statements of this (search
+2026-12-12: "Statistical properties of unimodal maps", Publ. Math. IHÉS
+2005, asserts typical non-regular unimodal maps have a unique acim; a 1989
+Publications Mathématiques IHÉS paper gives sufficient conditions allowing
+non-polynomial critical behavior) — I have not verified exact hypotheses against this map,
+and the four-start convergence here is evidence about *this* discretization,
+not a proof for the continuous map. Ulam's method's
 convergence for such maps has been studied (e.g. Murray, DCDS 2010,
 snippet-only). The novelty claim stays modest: a closed-form endpoint
 coefficient ratio for this family, and a fixed-point computation that
@@ -223,8 +232,16 @@ apparently does not.
   (local exponent ~0.78 in an earlier fit) — measured, unexplained.
 - Why α=2 is *exactly* symmetric (its conjugacy to the tent map is the known
   reason) while every α>2 breaks symmetry smoothly. Is there a small-α
-  expansion of the asymmetry? The A/B formula gives one candidate; I have not
-  tested its α→2 limit against the approach to 1.005.
-- What would change the 3.65 ± 0.04: a spectrally-computed density for the
-  continuous map, or a Monte Carlo run long enough to converge (T ~ 10⁶ —
-  the current runs are relaxational, not stationary). Neither exists yet.
+  expansion of the asymmetry? The A/B formula gives one candidate and passes
+  both of its limit tests: it evaluates to exactly 1 at α=2 (matching the
+  measured 1.005 within the 10⁻⁴ window's asymptotic error), and its
+  derivative there is finite — A/B ≈ 1 + 0.19·(α−2) — so the symmetry
+  breaking switches on linearly in (α−2) rather than, say, as a square root.
+  The measured α=3 value (1.224) sits above the linear prediction (1.193),
+  as the formula's convexity demands.
+- What would change the 3.71 ± 0.04: settling the floor question (above).
+  A longer Monte Carlo run would constrain the *bulk* of the measure but not
+  the floor's allocation — 0.44% of the mass spread over thousands of cells
+  at 10⁻¹⁶ scale is not histogrammable at any feasible sample size — so the
+  band will not close without the higher-precision computation. Neither
+  exists yet.
