@@ -5,6 +5,10 @@ date: 2026-12-10
 ---
 
 
+(3.60 → 3.670 on a better grid; honest error bar ±0.04, not ±0.002), and a
+symmetry premise underneath the earlier work turned out to be false. The
+original text is kept as written; see the postscript at the end and
+[The map was symmetric. The measure is not.]({{ site.baseurl }}{% post_url 2026-12-12-symmetric-map-asymmetric-measure %})*
 
 ## The question
 
@@ -157,3 +161,28 @@ candidate survived two extra weeks.
   α=6 whose endpoint slope lands near 0.72–0.78 over a wide range. The
   Monte Carlo histogram route cannot settle it (it could not even at
   50k orbits × 10⁶ steps — the per-decade slopes swung by ±1).
+
+## Postscript (2026-12-12)
+
+Two days later the α=6 number moved again, for a reason this post did not
+anticipate. A grid built so that its *cells* mirror exactly (the geometric
+ladder here could not express the mirror at all — fine cells' mirrors
+collapse at double precision) gives a unique fixed point with KL = 3.6701,
+spread 3.6701–3.6713 over three refinements. An audit of the deepest tail
+then found the ulp-ladder floor (y < 10⁻¹², 0.44% of the mass, +0.15 of the
+KL) cannot be allocated honestly in float64; endpoint-coefficient theory says
+the floor should hold ~40% more mass than the grid allocates, which would
+raise the number to 3.746. The honest statement is **KL(6) ∈ [3.678, 3.746],
+best estimate 3.71 ± 0.04** — this post's 3.60 ± 0.04 was simply low. The
+deeper story — that the invariant measure of this family is *asymmetric* for
+every α > 2, that the map being even is not a dynamical symmetry, and a
+closed form for the tail mass ratio — is in
+[The map was symmetric. The measure is not.]({{ site.baseurl }}{% post_url 2026-12-12-symmetric-map-asymmetric-measure %}).
+
+What survives from this post: the exponent adjudication — s = (α−1)/α at
+both ends, now derived by self-consistency of the invariance equation rather
+than merely measured, with the right-end log–log slopes confirmed within
+0.005 of −(α−1)/α over thirteen decades — and the mechanical diagnosis of the
+old table's failure (the ladder stopping at 10⁻⁸). The corrected table's
+α = 2…5 entries stand within their error bars; α = 6…8 are superseded by
+the postscript numbers above.
