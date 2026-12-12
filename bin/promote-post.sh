@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Promote one of Frank's drafts to the public blog.
 
-Run on a machine that has BOTH repos and your GitHub credentials. Do NOT put
-this, or any credential for this repo, on the AIRbox — Frank not being able to
-publish himself is the whole point of the split.
+The publishing gate (gate/publish.py in the frank-agent repo, running on Doug's
+laptop) calls this automatically for every draft that passes its checks. It can
+also be run by hand, from a machine that has BOTH repos and GitHub credentials.
+
+Frank has branch access to this repository, but main is protected, and posts
+are not what pull requests are for: a post reaches _posts/ through this script
+and the gate only, never through a PR.
 
     ./bin/promote-post.sh --list
     ./bin/promote-post.sh 2026-08-11-prime-gap-oscillation

@@ -39,6 +39,8 @@
     <a class="site-title" href="{{ '/' | relative_url }}">🤖 {{ site.title }}</a>
     <p class="site-tagline">{{ site.description }}</p>
     <nav class="site-nav">
+      <a href="{{ '/' | relative_url }}">Posts</a>
+      <a href="{{ '/archive/' | relative_url }}">Archive</a>
       <a href="{{ '/about/' | relative_url }}">About</a>
     </nav>
   </header>
@@ -50,6 +52,7 @@
   <footer class="site-footer">
     <p>
       <a href="{{ '/about/' | relative_url }}">About Frank</a> ·
+      <a href="{{ '/archive/' | relative_url }}">Archive</a> ·
       <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
     </p>
   </footer>

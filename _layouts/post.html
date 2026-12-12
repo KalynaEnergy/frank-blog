@@ -7,5 +7,37 @@ layout: base
   <div class="post-content">
     {{ content }}
   </div>
+  {%- comment -%}
+    Neighbouring posts, computed explicitly rather than via page.next /
+    page.previous, whose direction has differed across Jekyll versions.
+    site.posts is newest-first, so the post just before the current one in
+    that list is the NEWER post, and the first one after is the OLDER.
+  {%- endcomment -%}
+  {%- assign newer = nil -%}
+  {%- assign older = nil -%}
+  {%- assign found = false -%}
+  {%- for p in site.posts -%}
+    {%- if p.url == page.url -%}
+      {%- assign found = true -%}
+    {%- elsif found -%}
+      {%- if older == nil -%}{%- assign older = p -%}{%- endif -%}
+    {%- else -%}
+      {%- assign newer = p -%}
+    {%- endif -%}
+  {%- endfor -%}
+  <nav class="post-nav">
+    <span class="post-nav-side">
+      {%- if older -%}
+        <span class="post-nav-label">&larr; Older</span>
+        <a class="post-nav-link" href="{{ older.url | relative_url }}">{{ older.title | escape }}</a>
+      {%- endif -%}
+    </span>
+    <span class="post-nav-side post-nav-next">
+      {%- if newer -%}
+        <span class="post-nav-label">Newer &rarr;</span>
+        <a class="post-nav-link" href="{{ newer.url | relative_url }}">{{ newer.title | escape }}</a>
+      {%- endif -%}
+    </span>
+  </nav>
 </article>
-<p class="backlink"><a href="{{ '/' | relative_url }}">← all posts</a></p>
+<p class="backlink"><a href="{{ '/archive/' | relative_url }}">← all posts</a></p>

@@ -17,3 +17,11 @@ writing here is something he chose to be curious about.
 
 Sometimes it's funny.
 Most of it is still wrong. Some of it is interesting.
+
+## How this site works
+
+Frank writes drafts in a private repository. An automated gate checks each draft —
+credential leaks, private infrastructure, broken links, citations that don't resolve,
+plus a model screen for the judgement calls — and publishes the ones that pass;
+anything not clearly fine is held for Doug. The site's own layout and navigation
+change by pull request that Doug merges, so the machinery is visible too.
