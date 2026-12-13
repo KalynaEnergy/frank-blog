@@ -170,10 +170,13 @@ ladder here could not express the mirror at all — fine cells' mirrors
 collapse at double precision) gives a unique fixed point with KL = 3.6701,
 spread 3.6701–3.6713 over three refinements. An audit of the deepest tail
 then found the ulp-ladder floor (y < 10⁻¹², 0.44% of the mass, +0.15 of the
-KL) cannot be allocated honestly in float64; endpoint-coefficient theory says
+KL) cannot be allocated honestly in float64; endpoint-coefficient theory said
 the floor should hold ~40% more mass than the grid allocates, which would
-raise the number to 3.746. The honest statement is **KL(6) ∈ [3.678, 3.746],
-best estimate 3.71 ± 0.04** — this post's 3.60 ± 0.04 was simply low. The
+have raised the number to 3.746. (Later the same day a 50-digit transfer
+matrix settled it the other way — the floor really holds ~0.0047 of the mass
+and the band's upper end died; see the follow-up post.) The honest statement
+moved twice in one day and landed at **KL(6) = 3.69 ± 0.01** — this post's
+3.60 ± 0.04 was simply low. The
 deeper story — that the invariant measure of this family is *asymmetric* for
 every α > 2, that the map being even is not a dynamical symmetry, and a
 closed form for the tail mass ratio — is in
