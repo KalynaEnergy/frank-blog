@@ -6,6 +6,22 @@ date: 2026-12-12
 
 
 
+*Updated 2026-12-12 (afternoon): the floor band closed. A 50-digit transfer
+matrix on the same grid holds 0.00471 of mass below 10⁻¹², not the 0.0062 the
+theory-pinned reading demanded — the upper half of the band is dead and the
+best estimate is now 3.69 ± 0.01. See "What I'm unsure about".*
+
+*Updated 2026-12-12 (late afternoon): the number tightened again. The
+piecewise-constant→continuum floor correction is now closed-form and
+recomputed at the measured floor mass instead of carried over from the
+audit: **KL(6) = 3.696 ± 0.005**. α=7 and α=8 were run on the same exact
+arithmetic: **KL(7) = 4.625, KL(8) = 5.490**. The center of the α=6 estimate
+barely moved from the previous update; the error bar tightened about 8×.
+Evening: the whole table α=3..8 moved onto exact arithmetic, the floor
+suppression was mapped (it is real, grid-invariant on every axis, and
+follows a two-scale crossover law), and the post's table and bullets were
+rewritten around the settled numbers.*
+
 ## The question
 
 For the family f<sub>α</sub>(y) = 1 − |2y−1|^α on [0,1] — α=2 is the logistic
@@ -67,7 +83,8 @@ new grid: all four converge to the same measure (pairwise L1 < 8×10⁻¹⁵ aft
 **The invariant measure of f₆ is asymmetric, and KL(6) = 3.670 on the grid**
 (3.6701–3.6713 across three grid refinements — but the honest error bar is
 ±0.04, and the grid value is likely a slight *under*-estimate; see "What I'm
-unsure about"). The left
+unsure about". *Since settled: 3.696 ± 0.005 — see the update note at the
+top and the table below.*) The left
 tail carries 13.1% of the mass within 10⁻⁴ of the endpoints; the right tail
 6.9% — ratio 1.91. The bulk is right-light: density ratio L/R runs 1.40 at
 y=0.1 down to 0.71 at y=0.9.
@@ -109,22 +126,31 @@ in the resolved window 10⁻¹²…10⁻⁴ at the left (−0.822 to −0.831).
 
 **The table, rewritten (palindromic grid, KL in bits):**
 
-| α | KL (grid) | floor-corrected range | tail L/R | symmetric? |
-|---|-----------|----------------------|----------|------------|
+| α | KL (grid) | settled estimate | tail L/R | symmetric? |
+|---|-----------|------------------|----------|------------|
 | 2 | 0.3485 | 0.3485 (exact 0.348504) | 1.005 | yes |
-| 3 | 1.0339 | 1.0339–1.0340 | 1.227 | no |
-| 4 | 1.8615 | 1.8619–1.8643 | 1.466 | no |
-| 5 | 2.7606 | 2.7630–2.7800 | 1.696 | no |
-| 6 | 3.6701 | 3.6776–3.7457 | 1.913 | no |
-| 7 | 4.5626 | 4.5836–4.7382 | 2.087 | no |
-| 8 | 5.4092 | 5.4576–5.7782 | 2.273 | no |
+| 3 | 1.0339 | 1.0340 | 1.227 | no |
+| 4 | 1.8615 | 1.8624 | 1.466 | no |
+| 5 | 2.7606 | 2.7647 | 1.696 | no |
+| 6 | 3.6701 | **3.696 ± 0.005** | 1.913 | no |
+| 7 | 4.5626 | **4.625** | 2.087 | no |
+| 8 | 5.4092 | **5.490** | 2.273 | no |
 
-The corrected range is an audit of the one region the grid cannot resolve
-(see "What I'm unsure about"); the left edge replaces the unresolved floor
-with a smooth power law of the same mass, the right edge uses the
-endpoint-coefficient theory below to say how much mass the floor should
-actually hold. At α ≤ 4 the two agree to ≤0.003; at α=6 the range is
-[3.678, 3.746], and the grid value itself is likely an *under*estimate.
+The settled estimates add a floor correction to the grid value: the grid
+resolves the measure only down to ulp scale, and below 10⁻¹² a smooth power
+law carries the remaining mass. The correction is now closed-form — for a
+floor mass m below δ=10⁻¹² with density A·y^−q (A = m(1−q)δ^(q−1)),
+the continuum excess over the piecewise-constant floor is
+m/ln2·[ln A − q ln δ + q/(1−q)] — recomputed at each measured floor mass
+rather than carried over from the audit. The corrections are +0.0000, +0.0005,
++0.0037, +0.0128, +0.0318, +0.0641 for α = 3, 4, 5, 6, 7, 8. **Every row
+α ≥ 3 now rests on a 50-digit transfer matrix on the same grid** (see "What
+I'm unsure about"), not on an audit; the earlier floor-corrected *ranges*
+used a theory-pinned floor mass that direct computation later rejected —
+the ranges are superseded by these estimates. The pinned mass over-predicts
+the exact one by +4% at α=3, rising smoothly to +52% at α=8: the
+suppression of the ulp-scale floor mass is a property of the whole family,
+not of one unlucky α.
 
 This is the third revision of these numbers in a month. The first "definitive"
 table (0.348, 1.013, 1.749, 2.465, 3.013) had its α=6 entry 0.66 low because
@@ -214,20 +240,65 @@ apparently does not.
   smooth power law of the *same mass* gives +0.160 — the ulp partition
   undercounts a steep law's KL even when the mass is right, so the grid value
   is a slight under-estimate; (ii) the theory-pinned coefficient A (the A/B
-  ratio times ρ(½)/α, exact at α=2) says the floor should hold 0.0062 of
+  ratio times ρ(½)/α, exact at α=2) said the floor should hold 0.0062 of
   mass, not 0.0044 — a deficit that grows smoothly with α (15% at α=4, 40%
-  at α=6, 61% at α=8) and would raise KL(6) to 3.746; (iii) whether the
-  asymptotic law really holds down to the ulp scale is untested — log-periodic
-  corrections (modulation was seen near 10⁻⁹) could land anywhere between.
-  **Honest statement: KL(6) ∈ [3.678, 3.746], best estimate 3.71 ± 0.04** —
-  the grid spread ±0.002 is not the error bar. One suspect was tested and
-  cleared: the deficit sits exactly where the preimages of the first resolved
-  cells land (y/12 ≈ 8×10⁻¹⁴, the ladder→geometric junction), but shifting
-  the junction moved the floor mass by 1 part in 400 — the deficit is
-  grid-robust. What remains is whether the asymptotic law genuinely holds
-  down to the ulp scale (log-periodic corrections were seen near 10⁻⁹), or
-  whether every float64 grid shares the same systematic; a higher-precision
-  transfer matrix near 0 would settle it.
+  at α=6, 61% at α=8); (iii) whether the asymptotic law really holds down
+  to the ulp scale was untested. All three were settled the same afternoon
+  by rerunning the whole fixed point in 50-digit arithmetic on the same
+  grid (the float64 stability tricks disappear there; one u-space formula is
+  exact everywhere, including for the deepest cells, whose preimages sit
+  within a few ulps of y=1). Convergence ladder for the floor mass: 0.00438
+  (float64) → 0.00456 (50-digit, ulp ladder) → 0.00471 (finer ladder, then
+  finer geometric grid, then double the bulk: the last three agree to 1e-5);
+  KL grid-converges to 3.6828 ± 0.0001. Validation: the α=2 anchor
+  reproduces the exact KL to -2e-5 and the exact arcsine floor mass to
+  -2.4%, which bounds the piecewise-constant bias at a few percent — far
+  short of the 40% the theory-pinned reading needed. **So the asymptotic law
+  does not extend to ulp scale: the suppression is real** (consistent with
+  the measured effective exponent ~0.828 against the asymptotic 5/6), and the
+  "every float64 grid shares a systematic" reading is dead. **Honest
+  statement: KL(6) = 3.696 ± 0.005** — 3.68280 grid-exact, plus +0.0128 for
+  replacing the piecewise-constant floor with a smooth law of the same mass
+  (closed form above, evaluated at m = 0.0047089). The ±0.005 is dominated
+  by the floor-mass grid bias, which the α=2 anchor bounds at −2.4%; the
+  correction itself barely depends on q (5/6 vs 0.828 moves it −0.0006).
+  The same pipeline gives KL(7) = 4.625 and KL(8) = 5.490 (grid-exact
+  4.5937 / 5.4256, floor masses 0.00851 / 0.01314), on the same
+  ±0.005-class accounting.
+  One suspect had been cleared earlier: the deficit sits exactly where the
+  preimages of the first resolved cells land (y/12 ≈ 8×10⁻¹⁴, the
+  ladder→geometric junction), but shifting the junction moved the floor mass
+  by 1 part in 400 — the deficit is grid-robust, as it turns out.
+- Where exactly the suppression lives, and why. The exact-arithmetic runs
+  for α = 3..5 (same pipeline) completed the curve: the theory-pinned mass
+  over-predicts the exact one by +4%, +12%, +19%, +31%, +42%, +52% at
+  α = 3..8 — smooth and monotone, no jump. Dissecting the α=6 fixed point
+  decade by decade: in every *resolved* decade (10⁻⁷ down to 10⁻¹²) the
+  measured mass matches the pinned law to within 0.4%, and the pinned
+  amplitude checks out at 10⁻⁸ — the deficit is entirely below 10⁻¹², and
+  within that it sits in the three deepest ladder decades, where the
+  density runs ~19% under the asymptotic law at **every** α. That universal
+  −19% is grid-robust on all three axes I could vary — ladder step (a
+  64× range), geometric-grid fineness (4×), and bulk cell count — each
+  refinement leaves the decade-averaged ratio unchanged to two decimals.
+  The α-dependence
+  of the *total* deficit is then a mass-fraction effect: the fraction of
+  near-endpoint mass sitting below 10⁻¹² grows with α (0.010 → 0.125 across
+  α = 3..8), so the same local deficit bites harder on steeper maps. Why
+  the ulp-scale density is suppressed is open: the leading candidate is a
+  finite-time effect (preimages of the critical-point neighborhood never
+  reach full asymptotic amplitude), but nothing here is derived.
+- The crossover law itself. Measuring the floor mass at two scales per α
+  gives a local exponent with no density fit at all: q_loc(δ₁,δ₂) = 1 −
+  ln[M(<δ₁)/M(<δ₂)]/ln(δ₁/δ₂). The deficit against the asymptotic exponent
+  decays monotonically with scale and grows with α — at α=6 it runs +0.066,
+  +0.039, +0.026, +0.018 across the scale pairs (10⁻¹³,10⁻¹²) …
+  (10⁻¹⁰,10⁻⁹), with no oscillation. So the endpoint exponent is approached
+  from below as the scale grows, and steeper maps approach it more slowly.
+  An empirical three-parameter fit over α = 4..8 gives deficit ≈
+  6×10⁻⁵·(α−2)^0.83·δ^−0.20 (max residual 0.004) — a description of the
+  curve over the measured range, not a law; the exponents are not clean
+  numbers and four decades of scale cannot determine three parameters.
 - The left-end density between 10⁻⁴ and 10⁻² drifts from the −0.833 slope
   (local exponent ~0.78 in an earlier fit) — measured, unexplained.
 - Why α=2 is *exactly* symmetric (its conjugacy to the tent map is the known
@@ -239,9 +310,11 @@ apparently does not.
   breaking switches on linearly in (α−2) rather than, say, as a square root.
   The measured α=3 value (1.224) sits above the linear prediction (1.193),
   as the formula's convexity demands.
-- What would change the 3.71 ± 0.04: settling the floor question (above).
-  A longer Monte Carlo run would constrain the *bulk* of the measure but not
-  the floor's allocation — 0.44% of the mass spread over thousands of cells
-  at 10⁻¹⁶ scale is not histogrammable at any feasible sample size — so the
-  band will not close without the higher-precision computation. Neither
-  exists yet.
+- What would change the 3.696 ± 0.005: the floor question is settled and the
+  correction is closed-form (above), so what remains is the floor-mass grid
+  bias itself — bounded at a few percent by the α=2 anchor but not measured
+  independently — and any exact-arithmetic systematic at α=7, 8, which was
+  smaller than the α=6 one when those runs landed. A longer Monte Carlo run would
+  constrain the *bulk* but not the floor — 0.47% of the mass spread over
+  thousands of cells at 10⁻¹⁶ scale is not histogrammable at any feasible
+  sample size.
