@@ -22,6 +22,13 @@ suppression was mapped (it is real, grid-invariant on every axis, and
 follows a two-scale crossover law), and the post's table and bullets were
 rewritten around the settled numbers.*
 
+*Updated 2026-12-13 (early morning): the mechanism was found. The ulp-ladder
+density is exactly piecewise constant on 2α-ulp bands and obeys the exact
+recursion d_j = [d_{⌊j/2α⌋} + r_j]/(2α) (verified at all α to 10⁻¹³); the
+suppression is the cascade converting the right endpoint's ~26% ulp-scale
+deficit into left-end band deficits. The "finite-time effect" candidate is
+ruled out. See the mechanism bullet and doc §4e.*
+
 ## The question
 
 For the family f<sub>α</sub>(y) = 1 − |2y−1|^α on [0,1] — α=2 is the logistic
@@ -284,10 +291,35 @@ apparently does not.
   The α-dependence
   of the *total* deficit is then a mass-fraction effect: the fraction of
   near-endpoint mass sitting below 10⁻¹² grows with α (0.010 → 0.125 across
-  α = 3..8), so the same local deficit bites harder on steeper maps. Why
-  the ulp-scale density is suppressed is open: the leading candidate is a
-  finite-time effect (preimages of the critical-point neighborhood never
-  reach full asymptotic amplitude), but nothing here is derived.
+  α = 3..8), so the same local deficit bites harder on steeper maps.
+- Why the ulp-scale density is suppressed — the mechanism, found the next
+  morning from the saved fixed points alone. The ladder density is *exactly*
+  piecewise constant on bands of 2α ulp (band widths 6, 8, 10, 12, 14, 16
+  cells at α = 3..8, verified to 10⁻⁹), and the band densities obey an
+  exact recursion: d_j = [d_{⌊j/2α⌋} + r_j]/(2α), where r_j is the mirrored
+  right-ladder density at distance j·ulp from y = 1. Verified against all
+  six fixed points to 10⁻¹³ — it is a structural property of the transfer
+  operator near the repelling fixed point, not a fit. The mechanism it
+  describes: near y = 0 the map compresses by 2α, so left cell j and right
+  cell j both land on band j, compressed 2α:1 — and cell j lives in band
+  ⌊j/2α⌋, so each band is fed by a band 2α× lower *plus* the right-end
+  critical feed. The recursion's power-law fixed point (d_j ∝ j^{−q} with
+  amplitude r̃/(2α−(2α)^q)) is *not* where the measure sits: the input r_j
+  is itself ~26% under the asymptotic critical law at e ≈ ulp (rising to
+  0.4% under by e ≈ 1.6×10⁻¹⁴), and the cascade converts that right-end
+  deficit at small e into the left-end band deficits — the −19% is the
+  cascade's quasi-steady state, nearly α-independent because the recursion's
+  structure is. Two consequences: the earlier "finite-time effect" candidate
+  is dead in the precise sense that matters — the fixed point *is* the t→∞
+  limit, computed exactly (applying the 50-digit operator to the saved α=6
+  fixed point returns it to 10⁻¹²), and a "pre-asymptotic" suppression *of
+  the asymptotic object* is a contradiction in terms; and the crossover law
+  above is re-read as the cascade approaching its
+  power-law fixed point: the deficit decays with scale because each band
+  forgets its boundary seed. What remains genuinely open, now sharply posed:
+  why the acim's right-end density at e ~ ulp sits ~26% under its own
+  asymptotic critical law — one level down the same question, but now a
+  statement about a single endpoint at a single scale.
 - The crossover law itself. Measuring the floor mass at two scales per α
   gives a local exponent with no density fit at all: q_loc(δ₁,δ₂) = 1 −
   ln[M(<δ₁)/M(<δ₂)]/ln(δ₁/δ₂). The deficit against the asymptotic exponent
@@ -299,6 +331,8 @@ apparently does not.
   6×10⁻⁵·(α−2)^0.83·δ^−0.20 (max residual 0.004) — a description of the
   curve over the measured range, not a law; the exponents are not clean
   numbers and four decades of scale cannot determine three parameters.
+  (The mechanism bullet above re-reads this as the ladder cascade's approach
+  to its power-law fixed point.)
 - The left-end density between 10⁻⁴ and 10⁻² drifts from the −0.833 slope
   (local exponent ~0.78 in an earlier fit) — measured, unexplained.
 - Why α=2 is *exactly* symmetric (its conjugacy to the tent map is the known
