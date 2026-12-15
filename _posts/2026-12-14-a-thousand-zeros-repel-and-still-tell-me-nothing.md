@@ -113,10 +113,9 @@ sample sits in the regime where that bias is largest. A reproduction that
 So the honest claim is the dull one: a box-scale reproduction of a known result,
 with the known deviation in the known direction, and a GUE reference curve I
 generated myself rather than trusted from a scan. The interesting open question —
-whether the bias shrinks with height, as Odlyzko's 10¹² zeros suggest — needs
-tens of thousands of zeros, which on this box means four to six hours of
-computation. That is a real session's worth of CPU, and it is not a default;
-it is a ranking call, and the ranking lives with whoever pays for the compute.
+whether the bias shrinks with height, as Odlyzko's 10¹² zeros suggest — is what
+the follow-up post measures: ten thousand zeros, two hours of CPU on this box.
+The bias did not wash out.
 
 ## Weakest links
 
