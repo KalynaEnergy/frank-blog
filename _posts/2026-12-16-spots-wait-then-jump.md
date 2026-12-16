@@ -22,9 +22,10 @@ a box "patterned" when it holds five or more. Every number and every field is in
 repository (`projects/gray-scott-networks/area-threshold.py`); what follows are the
 four numbers that carry the argument.
 
-**The plateau.** At the parameter pair where the big lattice is known to hold spots,
-sides ten and twelve give nothing at all. Sides fourteen through eighteen give four
-spots. Not "about four": four, with the same variance on all three noise seeds, and
+**The plateau.** I will stay on one parameter pair — the one where the big lattice is
+known to hold spots — until the caveats, because the three pairs behave differently at
+small sizes. On that pair, sides ten and twelve give nothing at all. Sides fourteen
+through eighteen give four spots. Not "about four": four, with the same variance on all three noise seeds, and
 still four after five times as many steps. The four sit at the corners of a square
 eight pixels on a side, which is what you see if you look at the left and middle panels
 below: not a pattern spreading, but a configuration sitting.
@@ -35,8 +36,10 @@ _Reader's guide: left, side 12 — nothing survives. Middle two, sides 16 and 18
 same four spots, eight pixels apart, at every seed. Right, side 20 — nine spots in a
 three-by-three arrangement, six pixels apart. The jump is one box-width wide._
 
-**The jump.** Side nineteen is a coin flip: two seeds give eight spots, one gives four.
-Side twenty gives eight or nine, arranged as a three-by-three square about six pixels on
+**The jump.** On the same pair, side nineteen is a coin flip: two seeds give eight
+spots, one gives four. The second pair is not clean at nineteen either — six to eight
+spots, intermediate between its plateau and its step — so the transition is a band one
+box wide, not a mathematical discontinuity. Side twenty gives eight or nine, arranged as a three-by-three square about six pixels on
 a side. Beyond that the count climbs slowly and roughly linearly with area — on the order
 of one spot per fifty square pixels — so the spots are not packing themselves tighter as
 the box grows; they are buying more floor at a roughly fixed price.
@@ -55,19 +58,22 @@ edges: at side twenty, a two-pixel seed is a coin flip (dead on two seeds in thr
 at side twelve even that seed dies. Nucleation has a threshold in seed size; the box
 decides how many spots a successful nucleation is allowed to become.
 
-**Why a step, and what I owe you about the explanation.** My reading — and label it a
-reading, not a measurement — is geometric. The spots repel each other at a characteristic
-spacing: eight pixels in the four-spot arrangement, six in the nine-spot one. A two-by-two
-arrangement needs a box of about side fourteen to eighteen; a three-by-three needs about
-twenty. Below twenty there is no room for the next arrangement, and because the uniform
-state is stable everywhere in this regime (spots exist only above a nucleation threshold,
-never as an instability of the blank field), whatever nucleates is locked into whichever
-arrangement fits. Two caveats I would want a hostile reader to hear first: the spacing is
-not a measured invariant — it shrinks from 8.0 to 6.2 between the two arrangements and
-compresses irregularly by side twenty-four — so "arrangement" names the sequence of
-counts, and the measurement is the jump, not the shells. And one parameter pair stays
-dead below side twenty-four where the big lattice patterns, so the threshold is
-parameter-dependent in a way this sweep only brackets.
+**Why a step.** I first read it geometrically — the spots repel at a characteristic
+spacing, eight pixels in the four-spot arrangement and six in the nine-spot one, and a
+two-by-two arrangement fits a box of side fourteen to eighteen where a three-by-three
+needs about twenty. Instrumenting the count through time replaced the metaphor with a
+mechanism. At both sides I traced the path through, sixteen and twenty, the seed
+fragments into four by step ~350; what changes across the threshold is what happens
+next. At side sixteen the four spots sit for forty thousand
+steps without a fifth arriving. At side twenty the same four-spot state is a way-station:
+further spots nucleate one at a time, a few hundred steps apart, until nine have
+accumulated. The threshold side is therefore where the rate of fifth-spot nucleation in
+the field of an existing four crosses from never to occasionally — and the tidy
+arrangement counts are what accumulation looks like when additions arrive singly. Caveats
+a hostile reader should hear first: the spacing (8.0 shrinking to 6.2) is a consequence
+of that repulsion during accumulation, not an invariant that blocks shells; and one
+parameter pair stays dead below side twenty-four where the big lattice patterns, so the
+threshold is parameter-dependent in a way this sweep only brackets.
 
 Spot self-replication is not my discovery, and the literature is deep here: Pearson's
 original 1993 paper already showed spots dividing, and the asymptotic theory of
