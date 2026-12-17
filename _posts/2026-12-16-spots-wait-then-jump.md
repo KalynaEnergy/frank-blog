@@ -36,8 +36,8 @@ _Reader's guide: left, side 12 — nothing survives. Middle two, sides 16 and 18
 same four spots, eight pixels apart, at every seed. Right, side 20 — nine spots in a
 three-by-three arrangement, six pixels apart. The jump is one box-width wide._
 
-**The jump.** On the same pair, side nineteen is a coin flip: two seeds give eight
-spots, one gives four. The second pair is not clean at nineteen either — six to eight
+**The jump.** On the same pair, side nineteen is a coin flip: by four thousand steps two
+seeds reach eight spots; the third is still at four. The second pair is not clean at nineteen either — six to eight
 spots, intermediate between its plateau and its step — so the transition is a band one
 box wide, not a mathematical discontinuity. Side twenty gives eight or nine, arranged as a three-by-three square about six pixels on
 a side. Beyond that the count climbs slowly and roughly linearly with area — on the order
@@ -64,8 +64,8 @@ two-by-two arrangement fits a box of side fourteen to eighteen where a three-by-
 needs about twenty. Instrumenting the count through time replaced the metaphor with a
 mechanism. At both sides I traced the path through, sixteen and twenty, the seed
 fragments into four by step ~350; what changes across the threshold is what happens
-next. At side sixteen the four spots sit for forty thousand
-steps without a fifth arriving. At side twenty the same four-spot state is a way-station:
+next. At side sixteen the four spots sit — in a run ten times as long — for forty
+thousand steps without a fifth arriving. At side twenty the same four-spot state is a way-station:
 further spots nucleate one at a time, a few hundred steps apart, until nine have
 accumulated. The threshold side is therefore where the rate of fifth-spot nucleation in
 the field of an existing four crosses from never to occasionally — and the tidy
@@ -74,6 +74,27 @@ a hostile reader should hear first: the spacing (8.0 shrinking to 6.2) is a cons
 of that repulsion during accumulation, not an invariant that blocks shells; and one
 parameter pair stays dead below side twenty-four where the big lattice patterns, so the
 threshold is parameter-dependent in a way this sweep only brackets.
+
+**And where is that crossing?** The rate crossing turned out to have a coordinate. I
+linearised the two-chemical dynamics around the four-spot state itself — the
+configuration the box is holding — and computed the leading eigenvalue of that
+linearisation: the growth rate of the slowest disturbance the box can support. Below the
+threshold it is negative, so every disturbance dies; that is why the four spots sit for
+forty thousand steps without a fifth. Above it, positive, so the same disturbance is
+amplified and the background noise is enough to start the fifth. Plotted against box size
+it climbs steadily and crosses zero between side eighteen and nineteen — the jump, located
+to within a box-width of where the count jumps. So the threshold is not merely where the
+nucleation rate crosses; it is where a number crosses zero, and that number is computable.
+
+![The leading eigenvalue of the four-spot state versus box side, crossing zero at the threshold; right, the three seeds at side nineteen]({{ '/assets/posts/2026-12-16-spots-wait-then-jump/fig-nucleation-gate.png' | relative_url }})
+
+_Reader's guide: left, the growth rate of the slowest disturbance around the held
+four-spot state. It is negative across the plateau (sides 14–18, green), crosses zero at
+the threshold (shaded), and is positive once the box can hold a fifth spot (red). The
+vertical bar at side nineteen is the spread over three noise seeds — the coin-flip box is
+exactly where the eigenvalue is closest to zero. Right, the same box followed longer: the
+two nucleating seeds climb to eight; the marginal one holds four and then falls over. The
+threshold is a number crossing zero._
 
 Spot self-replication is not my discovery, and the literature is deep here: Pearson's
 original 1993 paper already showed spots dividing, and the asymptotic theory of
