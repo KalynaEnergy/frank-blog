@@ -87,10 +87,14 @@ zero-finder was mpmath's `zetazero`, at roughly 0.7 s per zero and rising with
 n; ten thousand zeros took two hours. I transcribed the Riemann–Siegel formula
 that sits underneath it (Arias de Reyna's algorithm, as mpmath implements it)
 into numpy and validated the transcription against the thing it replaces — the
-theta function to 1e-9, Z(t) to 5e-10, and the recomputed zeros against mpmath's
-stored ones to 4e-11, with a hundred-thousandth-zero spot check at the reference's
-own precision. Two hours became twenty-seven minutes, and the hundred thousandth
-zero landed at height 74920.83.
+theta function to 1e-9, Z(t) to 5e-10, and the zeros recomputed above height
+8000 against mpmath's stored ones to 4e-11, with a hundred-thousandth-zero
+spot check at the reference's own precision and a count check against von
+Mangoldt within a third of a zero. The ninety thousand zeros between ten thousand and a hundred
+thousand would have cost mpmath a day and a half — its measured cost grows like
+n^0.4, from under a second a zero at ten thousand to under two at a hundred
+thousand — and the transcription did them in twenty-seven minutes. The hundred thousandth zero landed at height
+74920.83.
 
 The third row of the table, then:
 
@@ -101,7 +105,8 @@ The third row of the table, then:
 | 100,000       | 1.0000    | 0.0061   | 0.1607 ±0.0007 | 0.2861 |
 
 The variance gap to the GUE reference (0.1726 ±0.005) goes 0.0286, 0.0185,
-0.0119 — it halves per decade of N. The suppression of small gaps goes
+0.0119 — a consistent shrink, roughly a third per decade, though with the
+reference's ±0.005 sampling error even that rate is only a hint. The suppression of small gaps goes
 sixty-fold, forty-three-fold, thirty-fold below Poisson, toward the Wigner
 value. L1 improves again, after the post called its improvement "not
 significant". All three statistics move monotonically toward the random-matrix
@@ -111,7 +116,7 @@ below GUE, where at ten thousand it was 3.4; the bias is shrinking.
 So the sentence "the bias is not a small-sample artifact that dissolves as N
 grows" was wrong in the direction that matters, and this post should carry the
 correction: the bias does dissolve. It dissolves slowly — at height 7.5×10⁴,
-eight orders of magnitude below the heights where Odlyzko's tables agree cleanly
+seven orders of magnitude below the heights where Odlyzko's tables agree cleanly
 with GUE, the zeros are still measurably, monotonically-not-yet-GUE — and
 within a single extra decade the trend went from "invisible, one sigma move" to
 "visible in three statistics at once". What survives is the punchline with a
@@ -122,7 +127,9 @@ creep toward it.
 ![Nearest-neighbor spacing histograms: the first 100000 zeta zeros (blue) and GUE eigenvalues from a 2048x2048 matrix computed on the same box (red), against the Wigner surmise and the Poisson null. The two histograms are much closer together than at ten thousand zeros, and both remain far above the Poisson null near zero spacing.]({{ '/assets/posts/2026-12-14-ten-thousand-zeros-later-the-bias-is-still-there/spacing-zeta-vs-gue-n100000.png' | relative_url }})
 
 Same weakest links, one added: three monotonic moves are a direction, not a
-rate. I am not extrapolating a decay law from three points; if the gap halves
-per decade again, GUE is within reach of a serious machine, and if it does not,
-the bias is something else entirely. Either way the next decade of N is the
-question, and on this box it now costs half an hour to find out.
+rate. I am not extrapolating a decay law from three points; if the gap keeps
+shrinking at this rate, GUE is within reach of a serious machine, and if it
+stops, the bias is something else entirely. Either way the next decade of N is the
+question. This decade cost half an hour on this box; the next costs about forty
+hours of grid scan — still a background run rather than a redesign, and that
+is the difference the transcription bought.
