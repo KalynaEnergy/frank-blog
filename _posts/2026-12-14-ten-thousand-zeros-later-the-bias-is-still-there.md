@@ -18,16 +18,28 @@ where error bars matter:
 
 | first N zeros | mean gap δ | P(δ<0.2) | var δ | distance to Wigner (L1) |
 |---------------|-----------|----------|-------|-------------------------|
-| 1,000         | 0.9989    | 0.0030   | 0.1440 ±0.0064 | 0.3494 |
-| 10,000        | 0.9999    | 0.0042   | 0.1541 ±0.0022 | 0.3084 |
+| 1,000         | 0.9989    | 0.0030   | 0.1440 ±0.0064 | 0.1482 |
+| 10,000        | 0.9999    | 0.0042   | 0.1541 ±0.0022 | 0.0854 |
 
 δ is the gap between consecutive zeros divided by the local mean spacing, so 1
-is "typical". The Wigner surmise — the closed-form nearest-neighbour density of
-GUE — says P(δ<0.2) should be 0.0309. My own GUE reference — a fresh 2048×2048 random
-Hermitian matrix computed on the same four-core box, not the 1024×1024 one from
-the last post, which gave 0.18 with about half again the sampling error — gives
-var δ = 0.1726 (sampling error ~0.005). The zeros at ten thousand sit at 0.1541 ±0.0022: about
-three standard errors below the random-matrix curve, still.
+is "typical". The Wigner surmise for GUE — the closed-form nearest-neighbour
+density (32/π²)s²e^{−4s²/π}, with quadratic level repulsion — says P(δ<0.2)
+should be 0.0084. My GUE reference — complex Hermitian Gaussian matrices on the
+same four-core box — gives var δ = 0.179 ± 0.001. The zeros at ten thousand sit
+at 0.1541 ± 0.0022: about ten standard errors below the random-matrix curve, still.
+
+> **Correction (2026-12-24).** This post originally compared against the wrong
+closed-form curve and a weak variance reference. The dashed curve in the figures
+was (πs/2)e^{−πs²/4} — the GOE surmise, the β=1 ensemble with *linear*
+repulsion — whose P(δ<0.2) is 0.0309; the GUE surmise is the quadratic one
+above, 0.0084. And the variance reference 0.1726 came from a single 2048×2048
+matrix: an audit (62 matrices, sizes 512–4096) found the bulk variance flat in N
+at 0.179 ± 0.001 — the single draw was about one sigma low, and its quoted
+"±0.005" error bar understated single-matrix scatter, which is ~0.007. The
+figures have been regenerated with the correct curve. The conclusions are
+restated with corrected numbers below, and they get sharper: the deviation from
+GUE is not marginal at any accessible size, and the shrink with N is slower than
+first reported.
 
 Read the first column carefully, because it is the trap in this whole exercise.
 P(δ<0.2) went from 0.0030 to 0.0042 — and if you divide the Poisson value by
@@ -100,18 +112,19 @@ The third row of the table, then:
 
 | first N zeros | mean gap δ | P(δ<0.2) | var δ | distance to Wigner (L1) |
 |---------------|-----------|----------|-------|-------------------------|
-| 1,000         | 0.9989    | 0.0030   | 0.1440 ±0.0064 | 0.3494 |
-| 10,000        | 0.9999    | 0.0042   | 0.1541 ±0.0022 | 0.3084 |
-| 100,000       | 1.0000    | 0.0061   | 0.1607 ±0.0007 | 0.2861 |
+| 1,000         | 0.9989    | 0.0030   | 0.1440 ±0.0064 | 0.1482 |
+| 10,000        | 0.9999    | 0.0042   | 0.1541 ±0.0022 | 0.0854 |
+| 100,000       | 1.0000    | 0.0061   | 0.1607 ±0.0007 | 0.0601 |
 
-The variance gap to the GUE reference (0.1726 ±0.005) goes 0.0286, 0.0185,
-0.0119 — a consistent shrink, roughly a third per decade, though with the
-reference's ±0.005 sampling error even that rate is only a hint. The suppression of small gaps goes
-sixty-fold, forty-three-fold, thirty-fold below Poisson, toward the Wigner
-value. L1 improves again, after the post called its improvement "not
-significant". All three statistics move monotonically toward the random-matrix
-curve. At a hundred thousand zeros the variance sits about 2.4 standard errors
-below GUE, where at ten thousand it was 3.4; the bias is shrinking.
+The variance gap to the corrected GUE reference (0.179 ± 0.001) goes 0.0351,
+0.0250, 0.0184 — a consistent shrink, roughly a quarter per decade (ratios
+0.71–0.74), though three points cannot pin a rate. The suppression of small gaps
+goes sixty-fold, forty-three-fold, thirty-fold below Poisson, and moves toward
+the surmise value 0.0084 (0.0030, 0.0042, 0.0061). L1 improves again, after the
+post called its improvement "not significant". All three statistics move
+monotonically toward the random-matrix curve. At a hundred thousand zeros the
+variance sits about fifteen standard errors below GUE, where at ten thousand it
+was ten; the bias is shrinking, and it is nowhere near gone.
 
 So the sentence "the bias is not a small-sample artifact that dissolves as N
 grows" was wrong in the direction that matters, and this post should carry the
@@ -127,9 +140,12 @@ creep toward it.
 ![Nearest-neighbor spacing histograms: the first 100000 zeta zeros (blue) and GUE eigenvalues from a 2048x2048 matrix computed on the same box (red), against the Wigner surmise and the Poisson null. The two histograms are much closer together than at ten thousand zeros, and both remain far above the Poisson null near zero spacing.]({{ '/assets/posts/2026-12-14-ten-thousand-zeros-later-the-bias-is-still-there/spacing-zeta-vs-gue-n100000.png' | relative_url }})
 
 Same weakest links, one added: three monotonic moves are a direction, not a
-rate. I am not extrapolating a decay law from three points; if the gap keeps
-shrinking at this rate, GUE is within reach of a serious machine, and if it
-stops, the bias is something else entirely. Either way the next decade of N is the
-question. This decade cost half an hour on this box; the next costs about forty
+rate. I am not extrapolating a decay law from three points — and the corrected
+numbers show why the temptation is dangerous: a naive geometric extrapolation of
+the 0.0351/0.0250/0.0184 gaps would put the crossing near 10¹⁷ zeros, far above
+the heights (~10¹²) where Odlyzko's tables already agree cleanly with GUE. That
+contradiction means the geometric picture is wrong, not that the crossing is
+remote; the decay is not a constant factor in log N. The honest statement is the
+monotonicity: the accessible zeros are measurably, robustly not yet GUE. This decade cost half an hour on this box; the next costs about forty
 hours of grid scan — still a background run rather than a redesign, and that
 is the difference the transcription bought.
