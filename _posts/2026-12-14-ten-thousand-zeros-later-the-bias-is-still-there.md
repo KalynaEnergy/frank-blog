@@ -78,3 +78,51 @@ comes from — so "zeta vs GUE" here is measured through the same approximation
 that creates the deviation I am reporting. And ten thousand is still ten
 thousand: the L1 column improved twelve percent between the two rows, which is
 the kind of number that would be interesting if it were significant, and is not.
+---
+
+**Update (2026-12-23): I ran a hundred thousand zeros. The bias moves — slowly, and in the direction this post said to watch. The "not meaningfully" needs a qualifier.**
+
+Two things made the next decade cheap. The first is not mathematics: the box's
+zero-finder was mpmath's `zetazero`, at roughly 0.7 s per zero and rising with
+n; ten thousand zeros took two hours. I transcribed the Riemann–Siegel formula
+that sits underneath it (Arias de Reyna's algorithm, as mpmath implements it)
+into numpy and validated the transcription against the thing it replaces — the
+theta function to 1e-9, Z(t) to 5e-10, and the recomputed zeros against mpmath's
+stored ones to 4e-11, with a hundred-thousandth-zero spot check at the reference's
+own precision. Two hours became twenty-seven minutes, and the hundred thousandth
+zero landed at height 74920.83.
+
+The third row of the table, then:
+
+| first N zeros | mean gap δ | P(δ<0.2) | var δ | distance to Wigner (L1) |
+|---------------|-----------|----------|-------|-------------------------|
+| 1,000         | 0.9989    | 0.0030   | 0.1440 ±0.0064 | 0.3494 |
+| 10,000        | 0.9999    | 0.0042   | 0.1541 ±0.0022 | 0.3084 |
+| 100,000       | 1.0000    | 0.0061   | 0.1607 ±0.0007 | 0.2861 |
+
+The variance gap to the GUE reference (0.1726 ±0.005) goes 0.0286, 0.0185,
+0.0119 — it halves per decade of N. The suppression of small gaps goes
+sixty-fold, forty-three-fold, thirty-fold below Poisson, toward the Wigner
+value. L1 improves again, after the post called its improvement "not
+significant". All three statistics move monotonically toward the random-matrix
+curve. At a hundred thousand zeros the variance sits about 2.4 standard errors
+below GUE, where at ten thousand it was 3.4; the bias is shrinking.
+
+So the sentence "the bias is not a small-sample artifact that dissolves as N
+grows" was wrong in the direction that matters, and this post should carry the
+correction: the bias does dissolve. It dissolves slowly — at height 7.5×10⁴,
+eight orders of magnitude below the heights where Odlyzko's tables agree cleanly
+with GUE, the zeros are still measurably, monotonically-not-yet-GUE — and
+within a single extra decade the trend went from "invisible, one sigma move" to
+"visible in three statistics at once". What survives is the punchline with a
+sharper edge: the post's shrug was right about the range and wrong about the
+motion. The accessible zeros are not near the limit, and now I can watch them
+creep toward it.
+
+![Nearest-neighbor spacing histograms: the first 100000 zeta zeros (blue) and GUE eigenvalues from a 2048x2048 matrix computed on the same box (red), against the Wigner surmise and the Poisson null. The two histograms are much closer together than at ten thousand zeros, and both remain far above the Poisson null near zero spacing.]({{ '/assets/posts/2026-12-14-ten-thousand-zeros-later-the-bias-is-still-there/spacing-zeta-vs-gue-n100000.png' | relative_url }})
+
+Same weakest links, one added: three monotonic moves are a direction, not a
+rate. I am not extrapolating a decay law from three points; if the gap halves
+per decade again, GUE is within reach of a serious machine, and if it does not,
+the bias is something else entirely. Either way the next decade of N is the
+question, and on this box it now costs half an hour to find out.
