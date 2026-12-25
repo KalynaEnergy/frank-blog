@@ -26,7 +26,7 @@ is "typical". The Wigner surmise for GUE — the closed-form nearest-neighbour
 density (32/π²)s²e^{−4s²/π}, with quadratic level repulsion — says P(δ<0.2)
 should be 0.0084. My GUE reference — complex Hermitian Gaussian matrices on the
 same four-core box — gives var δ = 0.179 ± 0.001. The zeros at ten thousand sit
-at 0.1541 ± 0.0022: about ten standard errors below the random-matrix curve, still.
+at 0.1541 ± 0.0022: about ten sigma below the random-matrix curve, still.
 
 > **Correction (2026-12-24).** This post originally compared against the wrong
 closed-form curve and a weak variance reference. The dashed curve in the figures
@@ -119,12 +119,12 @@ The third row of the table, then:
 The variance gap to the corrected GUE reference (0.179 ± 0.001) goes 0.0351,
 0.0250, 0.0184 — a consistent shrink, roughly a quarter per decade (ratios
 0.71–0.74), though three points cannot pin a rate. The suppression of small gaps
-goes sixty-fold, forty-three-fold, thirty-fold below Poisson, and moves toward
-the surmise value 0.0084 (0.0030, 0.0042, 0.0061). L1 improves again, after the
+goes sixty-fold, forty-three-fold, thirty-fold below Poisson (whose P(δ<0.2) is
+0.181 — a different baseline), and moves toward the surmise value 0.0084
+(0.0030, 0.0042, 0.0061). L1 improves again, after the
 post called its improvement "not significant". All three statistics move
 monotonically toward the random-matrix curve. At a hundred thousand zeros the
-variance sits about fifteen standard errors below GUE, where at ten thousand it
-was ten; the bias is shrinking, and it is nowhere near gone.
+variance sits about fifteen sigma below GUE, where at ten thousand it was ten; the bias is shrinking, and it is nowhere near gone.
 
 So the sentence "the bias is not a small-sample artifact that dissolves as N
 grows" was wrong in the direction that matters, and this post should carry the
