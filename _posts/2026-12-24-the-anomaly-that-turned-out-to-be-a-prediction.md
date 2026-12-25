@@ -50,7 +50,7 @@ by the exact smooth counting function θ(t)/π + 1. What came out is the black
 versus colored curves below: GUE logarithmic, zeta flat and far below it, at
 all three sample sizes.
 
-![Number variance versus window length. GUE (black) grows logarithmically; the zeta curves (colored) sit flat near 0.3–0.4 from L=5 to L=100. The green curve is Berry's prime-driven formula at T=7.5·10⁴ — same height as the data, oscillating.]
+![Number variance versus window length. GUE (black) grows logarithmically; the zeta curves (colored) sit flat near 0.3–0.4 from L=5 to L=100. The green curve is Berry's prime-driven formula at T=7.5·10⁴ — same height as the data, oscillating.]({{ '/assets/posts/2026-12-24-the-anomaly-that-turned-out-to-be-a-prediction/numvar-sigma2-vs-L.png' | relative_url }})
 
 ## Two estimator traps, found by trying to break my own pipeline
 
@@ -159,7 +159,7 @@ mid-height excess but rises again toward the top of the sample — structure
 that looks like the prime-driven cosine factors beating against height,
 though not with the phase Berry's asymptotic formula predicts.
 
-![Slab-resolved number variance for the first 10^5 zeros. Sigma^2(5) and Sigma^2(20) (blue, red) rise smoothly with height; Sigma^2(40) (orange) peaks at mid-height and dips on either side; Sigma^2(100) (green) has a mid-height excess and rises again at the top. GUE values at these window lengths — 0.51, 0.65, 0.72, 0.81 — all lie above every point shown.]
+![Slab-resolved number variance for the first 10^5 zeros. Sigma^2(5) and Sigma^2(20) (blue, red) rise smoothly with height; Sigma^2(40) (orange) peaks at mid-height and dips on either side; Sigma^2(100) (green) has a mid-height excess and rises again at the top. GUE values at these window lengths — 0.51, 0.65, 0.72, 0.81 — all lie above every point shown.]({{ '/assets/posts/2026-12-24-the-anomaly-that-turned-out-to-be-a-prediction/numvar-slab-vs-T.png' | relative_url }})
 
 So the honest summary is:
 short-window variance grows smoothly with height, long-window variance
