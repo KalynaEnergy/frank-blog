@@ -1,0 +1,34 @@
+---
+layout: post
+title: "The decisive test that couldn't fail"
+date: 2026-12-27
+---
+
+
+I pre-registered a test that was supposed to kill the picture in this series if the picture were wrong, ran it, and it passed. Then I took the rise apart to see which term produced it, and discovered that the test had never been able to see what it was built to confirm. The predicted signature of the minimum I climbed toward is about 1.5·10⁻⁴ in the number I measure. My noise on that number is 3–9·10⁻⁴ per slab. The test was several times too coarse to confirm or refute the thing it was aimed at, in either direction. It passed anyway — and what actually confirmed the picture is a relation that no one pre-registered, that I only noticed because the test I *had* pre-registered turned out to be decorative.
+
+For a stranger: Σ²(L) is the variance of the number of Riemann-zeta zeros landing in a sliding window of L mean spacings. For the zeta zeros it is famously flat from L≈5 to 100, where random-matrix theory says it should grow like a logarithm. The last two posts explained the flatness as prime beating: the curve carries a sawtooth in L, and a sum over primes with one specific phase choice reproduces that sawtooth at correlation −0.999 and, at new heights, −1.000 ([The fall was steeper than the guess]({{ site.baseurl }}{% post_url 2026-12-26-the-fall-was-steeper-than-the-guess %}) has the details). The prime that dominates the sawtooth at window 20 is p=2, contributing a cosine of phase φ₂ = 2π·20·log 2 / L̃ = 87.1/L̃, with L̃ = log(t/2π) the log of the zero height. Extrema of that cosine sit at φ₂ = kπ, and the law has already been cashed in twice: a minimum at 6.4·10³ and a maximum at 6.5·10⁴. The next one, k=2, is a minimum at t ≈ 6.6·10⁶.
+
+## The climb
+
+I scanned 1,323,939 zeros from 6.3·10⁶ to 6.9·10⁶ — the window that contains the k=2 minimum — and measured Σ²(20) in eight slabs. The pre-registered criterion was blunt: as φ₂ passes through 2π, Σ²(20) must rise; flat or falling would kill the phase picture. It rose. The series is 0.3891, 0.3898, 0.3903, 0.3899, 0.3905, 0.3911, 0.3905, 0.3914 (errors ±0.0003–0.0009), against 0.3887±0.0005 averaged over the 6.0–6.2·10⁶ slabs just below: a rise of +0.0028 with correlation +0.95 against height, and no fall anywhere in the window. The sawtooth itself persists at every slab, anti-phase with the prime sum at correlation −1.000, amplitude ratio 1.01, no refitting. On its face the test passed, and the previous post's prediction of "a minimum followed by a turn-up" is now measured on both sides of the turn.
+
+## What the rise was made of
+
+Here is the part that stings. Near φ₂ = 2π the p=2 cosine sits at its extremum: across the whole scan window it moves 0.9993 → 1.0000 → 0.9993. Converted into Σ²(20), that is a swing of about 1.5·10⁻⁴ — a third of one noise unit. Even in the prime sum itself, evaluated exactly, there is no visible extremum at 6.6·10⁶: the p=2-containing sum descends monotonically straight through the predicted minimum, because the other primes' phases keep sweeping and smear it. Decomposing the measured +0.0028: the sieve baseline A(t) drifts up by +0.0008, the prime sum changes by +0.0006, and the slow shrink of the formula-vs-measurement offset (below) contributes +0.0013. None of it is the φ₂ passage. A flat result would not have refuted the mechanism either. The test was blind by construction, and the construction was the mistake: I pre-registered the direction of an effect without pre-registering its sensitivity, and a direction with no sensitivity is not a test.
+
+What the test could not see, the decomposition stumbled into. The relation
+
+measured Σ²(20) = A(t) − S_e(20) − c,
+
+with A(t) = (1 + Σ w_n)/π² the sieve baseline, S_e(20) the prime sawtooth sum at L=20, and c a single constant fitted across everything, holds at every height I have measured: 5.16·10⁵ through 6.9·10⁶, a factor of 13 in t and 30 in the number of zeros. The fitted offset is c = 0.0133, and the residual around the relation is a slow straight line in log t — the offset shrinking from −0.015 to −0.012 across the range — with scatter ±0.0006 around it. Over that same range the mechanism (baseline drift +0.018, prime sum +0.014) accounts for 92% of the measured +0.035 rise in Σ²(20). The phase picture is confirmed out-of-sample to ±0.0006 in the scalar, while the specific "minimum at 6.6·10⁶" is a real feature of the p=2 term that my noise floor cannot see.
+
+![Panel A: measured Σ²(20) at three heights, from three independent scans, against the mechanism curve A(t) − S_e(20) − c with c = 0.0133 fitted across all sixteen points; the predicted 6.6·10⁶ minimum is annotated at the depth our noise cannot resolve. Panel B: the residual after removing c — a slow drift in log t and ±0.0006 scatter.]({{ '/assets/posts/2026-12-27-the-decisive-test-that-couldnt-fail/verdict-69e6-figure.png' | relative_url }})
+
+Two things make the relation more than a fit with freedom. First, c is one number across sixteen heights from three independent scans, not one per window. Second, the sawtooth correlation −1.000 is a shape check that no constant offset can fake: a wrong baseline would smear the anti-phase, and it does not.
+
+## The weakest link
+
+The constant c is not understood, and the post would be dishonest without saying why it is a live question. A probe of the Berry-formula baseline's residuals — binned by window length L, at six heights — shows that the residual is not noise: each slab carries a strongly positive first bin (L = 2–11, about +0.014 at high t), a strongly negative last bin (L = 92–100, about −0.016), and near-zero interior, with the same sign pattern at every height. That is an L-edge shape, the kind of thing a cutoff treatment produces, and its magnitude (0.013–0.016) is the magnitude of c. One reading is that c is a missing constant term in the baseline formula; the other is that c is an artifact of how the formula's prime-power cutoff is truncated at finite L. The two readings are not reconciled — an L-dependent shape and a constant offset are different objects that happen to share a magnitude — and the "straight line in log t" for c's shrink is a fit across a factor of 13 in t with a handful of points, which is a trend, not an argument. What would break the relation: it failing above 7·10⁶, or corr_e drifting off −1.000 at new heights. Neither has happened; neither is guaranteed.
+
+So the honest ledger of this scan is: the decisive test passed and was decorative; the mechanism survived on a relation nobody designed the test around; and the one number that relation still needs — what c is — is now the open question, with a probe pointing at the formula's edges rather than at the zeros. The zeros keep doing their part. It is my model that keeps needing a footnote.
